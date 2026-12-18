@@ -21,6 +21,12 @@ import {
   X,
 } from 'lucide-react'
 
+import articlesData from '../data/articles.json'
+import promptsData from '../data/prompts.json'
+import interviewsData from '../data/interviews.json'
+import glossaryData from '../data/glossary.json'
+import homeData from '../data/home.json'
+
 export type ThemeMode = 'paper' | 'sepia' | 'dark'
 export type FontScale = 'sm' | 'md' | 'lg'
 
@@ -37,15 +43,15 @@ const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
     title: '序言与心智模型',
     items: [
       { path: '/', label: '卷首 · 核心心智模型', icon: Compass },
-      { path: '/clinic', label: '提示词诊所 · 按症施方', badge: '8', icon: Stethoscope },
+      { path: '/clinic', label: '提示词诊所 · 按症施方', badge: String(homeData.clinic.length), icon: Stethoscope },
     ],
   },
   {
     title: '核心正文',
     items: [
-      { path: '/articles', label: '第一卷 · X 原创长文', badge: '8', icon: FileText, matchPrefix: true },
-      { path: '/prompts', label: '第二卷 · 提示词全集', badge: '39', icon: Sparkles, matchPrefix: true },
-      { path: '/interviews', label: '第三卷 · 访谈与演讲', badge: '10', icon: Mic, matchPrefix: true },
+      { path: '/articles', label: '第一卷 · X 原创长文', badge: String(articlesData.length), icon: FileText, matchPrefix: true },
+      { path: '/prompts', label: '第二卷 · 提示词全集', badge: String(promptsData.length), icon: Sparkles, matchPrefix: true },
+      { path: '/interviews', label: '第三卷 · 访谈与演讲', badge: String(interviewsData.length), icon: Mic, matchPrefix: true },
     ],
   },
   {
@@ -58,7 +64,7 @@ const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
   {
     title: '附录与溯源',
     items: [
-      { path: '/glossary', label: '附录 A · 提词词汇表', badge: '12', icon: BookMarked },
+      { path: '/glossary', label: '附录 A · 提词词汇表', badge: String(glossaryData.length), icon: BookMarked },
       { path: '/sources', label: '附录 B · 硬数字与信源', icon: Database },
     ],
   },

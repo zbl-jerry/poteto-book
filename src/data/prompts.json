@@ -34,6 +34,40 @@
     "sourceUrl": "https://x.com/poteto/status/2128595523787431957"
   },
   {
+    "slug": "seven-layer-deterministic-engineering-checklist-beyond-software-factory",
+    "title": "告别「软件工厂」空话：把 Agent 判断推向确定性的 7 层工程清单",
+    "titleEn": "The last thing I will say about \"software factory\": 7 concrete layers of deterministic engineering",
+    "category": "代码库环境",
+    "date": "2026-12-08",
+    "likes": "15.0K",
+    "likesNum": 15000,
+    "views": "3.00M",
+    "summary": "Lauren 呼吁淘汰已被语义稀释成空话的「软件工厂（software factory）」，并从 AIE 演讲中提炼出一份 7 层硬核工程技术清单——从代码库形态、静态分析、多维测试、形式化方法、运行时验证、反馈循环到最后极薄的一层 Agent 判断。把这些能力写进自己的代码库，不仅更可预测、更省 Token，还不会被任何厂商专有产品锁定。",
+    "promptBoxLabel": "7-LAYER CHECKLIST · 7 层确定性工程清单",
+    "verbatim": "1. Codebase shape (the right thing is the easy thing)\n• Type systems, making illegal states unrepresentable, refinement types\n• Refactoring, deep modules, clear module boundaries\n• Codemods for repo-wide changes (AST-based instead of find-and-replace)\n• Deleting dead code and legacy APIs so agents can't copy the wrong pattern\n\n2. Static analysis (catches problems before anything runs)\n• Type checking, custom lint rules, formatters\n• Architecture and import-boundary checks, dependency rules\n• Dead code and unused-export detection\n\n3. Testing (checks behavior on examples)\n• Integration and end-to-end tests (less unit tests)\n• Snapshot/expect and golden tests\n• Property-based testing, fuzzing\n• Model-based testing, differential testing, contract tests\n• Mutation testing\n\n4. Formal methods (proves behavior on all inputs)\n• Model checking with TLA+\n• Proof assistants like Lean or Coq\n• SMT solvers like Z3, design by contract\n\n5. Runtime (checks what actually happens in production)\n• Runtime verification, assertions, invariants\n• Deterministic simulation testing (FoundationDB / Antithesis), record and replay\n• Observability and tracing, feature flags, canary releases\n\n6. The feedback loop (what makes all of the above usable by agents)\n• CI gates, hermetic and reproducible builds, sandboxed environments\n• Fast test loops, evals\n\n7. Agent judgment\n• Rules, skills, prompts, and code review, only for things no tool above can decide",
+    "useCase": "为团队制定中长期 Agent 工程基建路线图，或直接把清单丢给 Agent 让它逐项研究并帮你在仓库里落地确定性护栏。",
+    "insight": "最好的「软件工厂」是用你自己的代码亲手搭建的确定性护栏；只留极薄一层需要判断力的内容给 rules/skills，并且必须写 eval 严格验证它们到底有没有提升产出。",
+    "fullOriginal": "here's the last thing i'll say about \"software factory\" - a term that has been so semantically diffused to become a meaningless weasel word. i really hope that this term dies off soon. it was perhaps useful a couple of months ago, but these days i think it's worth being more concrete and to talk about concrete techniques you can use to actually improve outcomes with agents.\n\nhere's a big (not exhaustive) list of things i extracted from my AIE talk you can ask your agents to research for you and explain. the best part is that you as a software engineer can upgrade your craft and learn about these things and implement it yourself in your codebase.\n\nmost of these techniques push agent judgment into determinism, leading to more predictable results, and much more token efficiency as your codebase governs itself. and it doesn't lock you into any vendor's proprietary products, since it's code you own yourself.\n\nthere is a tiny sliver of things that require agent judgment in the form of rules or skills. these need to be eval-ed so you can rigorously confirm if they actually improve outcomes or not. but you can build an eval suite for this yourself easily with any harness, just ask your agent\n\nthe best \"factories\" are the ones you build and design yourself with your own code!\n\n---\n\n1. Codebase shape (the right thing is the easy thing)\n• Type systems, making illegal states unrepresentable, refinement types\n• Refactoring, deep modules, clear module boundaries\n• Codemods for repo-wide changes, done with tools that edit the syntax tree instead of find-and-replace\n• Deleting dead code and legacy APIs so agents can't copy the wrong pattern\n\n2. Static analysis (catches problems before anything runs)\n• Type checking, custom lint rules, formatters\n• Architecture and import-boundary checks, dependency rules\n• Dead code and unused-export detection\n\n3. Testing (checks behavior on examples)\n• Integration, and end-to-end tests (less unit tests)\n• Snapshot/expect and golden tests\n• Property-based testing, fuzzing\n• Model-based testing, differential testing (comparing two implementations), contract tests\n• Mutation testing, which checks whether your tests would actually catch a bug\n\n4. Formal methods (proves behavior on all inputs)\n• Model checking with TLA+\n• Proof assistants like Lean or Coq\n• SMT solvers like Z3, design by contract\n\n5. Runtime (checks what actually happens in production)\n• Runtime verification, assertions, invariants\n• Deterministic simulation testing (FoundationDB and Antithesis do this), record and replay\n• Observability and tracing, feature flags, canary releases\n\n6. The feedback loop (what makes all of the above usable by agents)\n• CI gates, hermetic and reproducible builds, sandboxed environments\n• Fast test loops, evals\n\n7. Agent judgment\n• Rules, skills, prompts, and code review, only for things no tool above can decide",
+    "sourceUrl": "https://x.com/poteto/status/2130046873268334977"
+  },
+  {
+    "slug": "rageprompt-like-a-super-overlord",
+    "title": "霸王级狂暴提示词清单（Rageprompt）与 28 个游戏手感词库",
+    "titleEn": "rageprompt like a super overlord",
+    "category": "提示词放大",
+    "date": "2026-12-13",
+    "likes": "14.0K",
+    "likesNum": 14000,
+    "views": "858K",
+    "summary": "Lauren 分享的 7 条高强度「狂暴提示词（rageprompt）」实战范例——涵盖并行开 5 个版本择优删其余、10,000 个无头 Bot 压测找穿墙/刷装备/崩服、1,000 场对抗找出无聊的退化策略、找隐式不变量与反例、把每个 Bug 变成永久属性测试，并附 28 个高密度游戏设计/手感专业词汇。",
+    "promptBoxLabel": "VERBATIM PROMPTS · 原版狂暴提示词清单",
+    "verbatim": "• spawn a fuckton of agents to megacook 5 different versions of the game in parallel. keep the best and delete the others\n• mass swarm 10,000 headless bots to grief the map until they clip through walls, dupe loot, or crash the server. save every crash as a replay seed and don't stop until all 10,000 pass\n• swarm it hard: have bots play 1,000 matches like the most disgusting rats imaginable. find every degenerate strategy and patch out the boring ones\n• effort max. find every implicit invariant in the loot and extraction loop (no dupes, no softlocks, no clipping out of bounds). prove them or hand me a counterexample. make no mistakes\n• turn every scuffed bug into a permanent property test so the next swarm can never reintroduce it\n• spawn 200 exploding cars downtown, profile until it holds 120fps, then delete half the codebase without breaking anything\n• stop telling me \"it works.\" i buy tokens for you to know what the problem is. boot the game, verify it empirically, and get everybody back to work before i get really mad",
+    "useCase": "当你希望 Agent 不再温和敷衍，而是动用大规模并行探索、极端边界压测、对抗性博弈和实证验真来拉高产品上限时。",
+    "insight": "把高强度目标（并行探索 + 大规模仿真压测 + 属性测试固化 + 实证验真）与精确领域词库结合，能一次性把 Agent 从「写完交差」推向「工业级打磨」。",
+    "fullOriginal": "rageprompt like a super overlord\n\n• spawn a fuckton of agents to megacook 5 different versions of the game in parallel. keep the best and delete the others\n• mass swarm 10,000 headless bots to grief the map until they clip through walls, dupe loot, or crash the server. save every crash as a replay seed and don't stop until all 10,000 pass\n• swarm it hard: have bots play 1,000 matches like the most disgusting rats imaginable. find every degenerate strategy and patch out the boring ones\n• effort max. find every implicit invariant in the loot and extraction loop (no dupes, no softlocks, no clipping out of bounds). prove them or hand me a counterexample. make no mistakes\n• turn every scuffed bug into a permanent property test so the next swarm can never reintroduce it\n• spawn 200 exploding cars downtown, profile until it holds 120fps, then delete half the codebase without breaking anything\n• stop telling me \"it works.\" i buy tokens for you to know what the problem is. boot the game, verify it empirically, and get everybody back to work before i get really mad\n\nsome words to yell at the swarm:\n\n• favor the shooter • bullet magnetism • hit confirmation • sound occlusion • audio prioritization • silhouette readability • air strafing • momentum preservation • coyote time • input buffering • the 40 second rule (for open world games) • visual weenies • sightlines • weight transfer • drift forgiveness • active ragdolls • systemic interactions • diegetic UI • audio ducking • loot gradient • variable ratio rewards • pity timer • economy sink • encumbrance • rubber banding • oneshot protection • AI director • invisible tutorial",
+    "sourceUrl": "https://x.com/poteto/status/2131783153215766591"
+  },
+  {
     "slug": "vocabulary-is-capability-you-can-only-ask-for-what-you-can-imagine",
     "title": "词汇即能力：你只能要求你能想象的东西",
     "titleEn": "Vocabulary is capability: you can only ask for what you can imagine",
@@ -66,6 +100,23 @@
     "insight": "复述是成本最低的意图校验：错误的理解在写代码前暴露，比在 PR 里暴露便宜一个数量级。",
     "fullOriginal": "this has become one of my most used prompts recently:\n\n> restate in your own words what you think my goals are and what the problem i'm trying to solve is",
     "sourceUrl": "https://x.com/poteto/status/2104744961904394699"
+  },
+  {
+    "slug": "we-need-to-go-way-faster-big-dawg",
+    "title": "逼出极限速度的激励型提示词",
+    "titleEn": "we need to go way faster. impress me. i believe in u big dawg",
+    "category": "提示词放大",
+    "date": "2026-12-09",
+    "likes": "13.0K",
+    "likesNum": 13000,
+    "views": "617.1K",
+    "summary": "当性能优化只停留在小修小补时，用极其夸张的倍数预期加正向激励，直接打破模型对「当前实现已经足够快」的保守锚定。",
+    "promptBoxLabel": "VERBATIM PROMPT · 原版提示词",
+    "verbatim": "we need to go way faster. way, way, way, way, way, way faster. impress me. i believe in u big dawg",
+    "useCase": "性能调优陷入局部微调、Agent 满足于 10%–20% 的表面提速时，强迫它重新审视数据结构、算法或并发架构。",
+    "insight": "与「提示词要稍微妄想一点」一脉相承：拉高期望阈值会让模型放弃修修补补，转而寻找数量级的根因瓶颈。",
+    "fullOriginal": "sometimes you just gotta hit em with a \"we need to go way faster. way, way, way, way, way, way faster. impress me. i believe in u big dawg\"",
+    "sourceUrl": "https://x.com/poteto/status/2130563337302004007"
   },
   {
     "slug": "adversarial-reviews-mostly-waste-tokens-next-to-empirical-and-formal-ver",
@@ -134,6 +185,23 @@
     "insight": "一个副词就能把 agent 从“声称正确”推向“跑给你看”。",
     "fullOriginal": "it’s kind of a cheat code to sprinkle in “empirical(ly)” into your prompts\n\n• be empirical\n• prove empirically",
     "sourceUrl": "https://x.com/poteto/status/2127183911050690606"
+  },
+  {
+    "slug": "programming-language-is-a-form-of-agent-harness",
+    "title": "你选择的编程语言本身就是一种 Agent Harness",
+    "titleEn": "the language you choose is a form of agent harness",
+    "category": "代码库环境",
+    "date": "2026-12-10",
+    "likes": "9.1K",
+    "likesNum": 9100,
+    "views": "714.4K",
+    "summary": "Lauren 正在重新框架软件工程师角色的演进，并透露自己正在创造一门新的编程语言——核心判断是：编程语言的类型系统、编译器约束与表达范式本身，就是约束和赋能 Agent 的终极 Harness。",
+    "promptBoxLabel": "CORE THESIS · 核心论断",
+    "verbatim": "the language you choose is a form of agent harness",
+    "useCase": "新项目技术选型、架构评审，或思考如何从语言层而非提示词层根治一类 Agent 错误。",
+    "insight": "语言越能在编译期把非法状态变成「不可表达」，Agent 就越不需要消耗上下文和试错 Token 去猜边界条件。",
+    "fullOriginal": "i'm working on a new way to frame how the job of the software engineer is changing/evolving. does this resonate?\n\nit's also why i'm creating a new programming language: the language you choose is a form of agent harness",
+    "sourceUrl": "https://x.com/poteto/status/2130810986537885779"
   },
   {
     "slug": "unstructured-text-in-your-codebase-is-a-liability",
@@ -357,6 +425,23 @@
     "sourceUrl": "https://x.com/poteto/status/2119521036660314339"
   },
   {
+    "slug": "counting-prs-as-informational-proxy-metric",
+    "title": "为什么统计 PR 数不是为了刷量，而是发现离群高产者的信号",
+    "titleEn": "counting PRs is a useful informational proxy metric for eng leaders to start conversations with outliers",
+    "category": "工程管理心智",
+    "date": "2026-12-17",
+    "likes": "4.8K",
+    "likesNum": 4800,
+    "views": "425.1K",
+    "summary": "转发 Shopify 工程团队 PR 速度与事故率图表时，Lauren 阐明：目标从不是刷 PR 数，但 PR 数是工程负责人识别「高质量高产出离群者」的有效信息代理指标——帮你追问为什么并把有效做法推广到全组织；同时，具备高质量交付数千 PR 的产能本身，会解锁以前想都不敢想的宏大项目（例如一人把整个应用重写成新语言）。",
+    "promptBoxLabel": "KEY INSIGHT · 核心管理视角",
+    "verbatim": "the goal is not to ship a ton of PRs, but it's a useful informational proxy metric for eng leaders to start conversations with outliers. even if you may not want to ship thousands of PRs, the ability to do so - with high quality and confidence - unlocks ambitious projects that you might not have considered doing otherwise.",
+    "useCase": "工程团队评估 AI 编码效能、识别内部标杆实践，或向管理层解释为何要同时盯「交付速度」与「事故/回滚率」配对指标。",
+    "insight": "产能跃迁带来的不只是「更快做完现有需求」，而是把原本不可行的大规模重构与架构跃迁变成单人可执行的常规选项。",
+    "fullOriginal": "a lot of people dunk on counting PRs and commits, but i think they're missing the point. the goal is not to ship a ton of PRs, but it's a useful informational proxy metric for eng leaders to start conversations with outliers\n\nif someone is outshipping everyone (both in terms of PRs and projects getting completed, with a high degree of quality/polish), it's a useful signal to ask why that's the case, and how you might propagate that through the rest of your org\n\ni think there's also another element of capacity to consider: even if you may not want to ship thousands of PRs, the ability to do so - with high quality and confidence - unlocks ambitious projects that you might not have considered doing otherwise, like an engineer singlehandedly rewriting an entire app into a new language",
+    "sourceUrl": "https://x.com/poteto/status/2133398629218210138"
+  },
+  {
     "slug": "your-codebase-is-memory",
     "title": "你的代码库就是记忆",
     "titleEn": "Your codebase is memory",
@@ -476,6 +561,23 @@
     "sourceUrl": "https://x.com/poteto/status/2110496830429839869"
   },
   {
+    "slug": "embrace-the-slop-maximum-entropy-prototypes",
+    "title": "拥抱混沌（Embrace the Slop）：用最大熵原型探索打破平庸默认解",
+    "titleEn": "embrace the slop: speedpainting & maximum-entropy throwaway prototypes",
+    "category": "提示词放大",
+    "date": "2026-12-16",
+    "likes": "3.1K",
+    "likesNum": 3100,
+    "views": "407.3K",
+    "summary": "借用绘画界的 speedpainting（用刮刀和大笔刷先制造随机熵，再从混沌中提炼惊艳轮廓），Lauren 给出一条「最大熵原型探索」原版提示词：先让 Agent 列出 10 种最俗套的常见设计并全部避开，再在同一个切换器下做出 5 个彼此迥异的一次性粗糙原型，供你挖掘最怪却最有潜力的方向再精修。",
+    "promptBoxLabel": "VERBATIM PROMPT · 最大熵原型探索提示词",
+    "verbatim": "list the 10 most common ways people design [X] and ignore all of them. Build 5 rough throwaway prototypes as far from those defaults and from each other as possible, behind one switcher, so I can mine the weird ones and refine what works.",
+    "useCase": "做 UI 布局、交互设计、架构探索或创意原型时，AI 总是吐出千篇一律的模板默认解，想快速跳出局部最优。",
+    "insight": "在探索期不必害怕 slop（粗糙草稿），关键是把探索和收敛拆成两步：先用高熵批量发散并放到同一个 switcher 里直观对比，再选出最有生命力的雏形精雕细琢。",
+    "fullOriginal": "embrace the slop\n\nthere is a style of painting called speedpainting, where artists sometimes throw some random strokes on a canvas, usually with a palette knife or a large brush, in order to create entropy and find some interesting shapes that emerge from that chaos. they then look at those shapes and develop and refine them into something more interesting, like a sci-fi landscape\n\nit's one of my favorite ways to use agents too. ask them to swarm on a few prototypes and variations for whatever you're making: architecture, character designs, UI layouts, etc\n\nif you want maximum entropy you can try\n\n\"list the 10 most common ways people design [X] and ignore all of them. Build 5 rough throwaway prototypes as far from those defaults and from each other as possible, behind one switcher, so I can mine the weird ones and refine what works.\"\n\nor rageprompting with random words might also do the trick",
+    "sourceUrl": "https://x.com/poteto/status/2132991639727849748"
+  },
+  {
     "slug": "the-limits-of-formal-methods-and-how-to-layer-them",
     "title": "形式方法的能力边界与分层",
     "titleEn": "The limits of formal methods, and how to layer them",
@@ -559,6 +661,23 @@
     "insight": "反馈的质量决定 agent 的上限，类型是最便宜的高质量反馈。",
     "fullOriginal": "so many gems and great tips in this talk from @yminsky about how to improve your codebase for agents\n\n• agents thrive on feedback, and types are one of the best kinds\n• make illegal states unrepresentable with types, and it enforces global rules across your codebase\n• property based tests, fuzzing, and even full-system deterministic simulation testing\n• expect tests: just print stuff out and capture it in the test. makes behavior legible. it's very similar to how compilers have fixture tests, it reduces the review surface area\n• formal methods used to be very expensive: seL4 is about 8,700 lines of C and took around 25 person-years, with 23 lines of proof for every line of C code, but agents change the roi\n\nhttps://www.youtube.com/watch?v=rUYP4C29yCw",
     "sourceUrl": "https://x.com/poteto/status/2114626630429913383"
+  },
+  {
+    "slug": "multiplayer-agents-solving-mythical-man-month",
+    "title": "多人协作 Agent（Multiplayer Agents）：28 人同聊 69 天重写 Cursor 的启示",
+    "titleEn": "multiplayer agents solve the mythical man-month communication overhead",
+    "category": "Bot 自动化",
+    "date": "2026-12-08",
+    "likes": "2.1K",
+    "likesNum": 2100,
+    "views": "221.4K",
+    "summary": "Lauren 透露当年团队在同一个多人协作项目里，28 个人共用一个聊天窗口历时 69 天重写了整个 Cursor，多项指标提速 3–10 倍。多人协作 Agent 把「协作」与「执行」合二为一，直接消灭了《人月神话》中的沟通开销与站会/排期会；同时团队共享专家打造的 Bot（数据 Bot、GTM Bot 等）能把个人专长杠杆给全员。",
+    "promptBoxLabel": "KEY INSIGHT · 多人协作范式",
+    "verbatim": "we rewrote all of cursor and made it 3-10x faster across multiple metrics in a single multiplayer project, with 28 people in a single chat over 69 days. with your whole team collaborating together where the work gets done, it's immediately obvious what's done and what needs to happen next. standups and planning meetings are a thing of the past!",
+    "useCase": "多工程师协同推进大型重构或跨职能项目，以及在团队内部共享领域专家打造的专用 Bot。",
+    "insight": "当全员都在「工作实际发生的同一个共享上下文」里共同指挥 Agent 时，进度同步变成副产品，不再需要额外开会传达状态。",
+    "fullOriginal": "multiplayer agents are one of the best features in both grok @bot and @build!\n\nfun fact: we rewrote all of cursor and made it 3-10x faster across multiple metrics in a single multiplayer project, with 28 people in a single chat over 69 days\n\nit's a huge unlock because it solves the communication overhead that you get from the mythical man month problem. with your whole team collaborating together where the work gets done, it's immediately obvious what's done and what needs to happen next. standups and planning meetings are a thing of the past! not to mention that building stuff together is a ton of fun\n\nteam bots in grok @bot are also an incredible way of sharing your expertise with your whole team. i regularly use bots others have made, all the way from data bots to GTM bots setup by experts in their domain. it lets my bots get high quality context for themselves and makes me so much more effective in my work",
+    "sourceUrl": "https://x.com/poteto/status/2130034239722971458"
   },
   {
     "slug": "cloud-agents-plus-a-verification-swarm",

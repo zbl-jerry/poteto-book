@@ -44,7 +44,7 @@ export function PromptsListPage({ onNavigate }: { onNavigate: (to: string) => vo
           提示词与教学帖全集
         </h1>
         <p className="text-sm text-[var(--muted)] leading-relaxed max-w-2xl">
-          收录 Lauren Tan (@poteto) 在 X 发布的 39 条精选提示词、工程纪律与教学原帖。支持按主题筛选、按热度或时间排序，点击任意条目查看深度译解与完整英文原帖。
+          收录 Lauren Tan (@poteto) 在 X 发布的 {prompts.length} 条精选提示词、工程纪律与教学原帖（持续追踪更新至 2026-12-17）。支持按主题筛选、按热度或时间排序，点击任意条目查看深度译解与完整英文原帖。
         </p>
       </header>
 

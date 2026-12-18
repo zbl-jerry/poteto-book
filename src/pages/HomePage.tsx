@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { ArrowRight, ExternalLink, Stethoscope, FileText, Sparkles, Mic, Terminal, Layers } from 'lucide-react'
 import homeData from '../data/home.json'
+import promptsData from '../data/prompts.json'
+import articlesData from '../data/articles.json'
+import interviewsData from '../data/interviews.json'
 import type { HomeData } from '../types'
 
 const data = homeData as HomeData
@@ -11,7 +14,7 @@ const CHAPTERS = [
   {
     num: '卷一',
     title: 'X 原创长文精读',
-    count: '8 篇',
+    count: `${articlesData.length} 篇`,
     desc: '从 2026.01 deepcoding 到 2026.11 Grok Bot，完整提炼每篇长文的核心论点、干货拆解与原版提示词。',
     route: '/articles',
     icon: FileText,
@@ -19,7 +22,7 @@ const CHAPTERS = [
   {
     num: '卷二',
     title: '提示词与教学帖全集',
-    count: '39 条',
+    count: `${promptsData.length} 条`,
     desc: '按点赞或时间排序、按主题筛选，每条附一键复制的英文原版提示词、适用场景与核心洞察。',
     route: '/prompts',
     icon: Sparkles,
@@ -27,7 +30,7 @@ const CHAPTERS = [
   {
     num: '卷三',
     title: '深度访谈与演讲精编',
-    count: '10 场',
+    count: `${interviewsData.length} 场`,
     desc: 'YC、Latent Space、AI Engineer、Matt Pocock 与 X 出圈演讲，带精确秒数时间戳与中英原话摘录。',
     route: '/interviews',
     icon: Mic,
@@ -114,7 +117,7 @@ export function HomePage({ onNavigate }: { onNavigate: (to: string) => void }) {
             onClick={() => onNavigate('/prompts')}
             className="inline-flex items-center gap-1.5 px-3 py-2.5 text-sm text-[var(--muted)] hover:text-[var(--accent)] transition-colors cursor-pointer"
           >
-            <span>浏览 39 条提示词 →</span>
+            <span>浏览 {promptsData.length} 条提示词 →</span>
           </button>
         </div>
 

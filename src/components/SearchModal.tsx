@@ -229,7 +229,7 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="搜索全书：长文、39 条提示词、访谈、pstack 技能、格鲁夫管理课、术语…"
+            placeholder={`搜索全书：长文、${prompts.length} 条提示词、访谈、pstack 技能、格鲁夫管理课、术语…`}
             className="flex-1 bg-transparent text-sm text-[var(--ink)] placeholder:text-[var(--subtle)] outline-none"
           />
           <button

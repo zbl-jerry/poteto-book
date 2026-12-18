@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ExternalLink, ArrowRight } from 'lucide-react'
 import homeData from '../data/home.json'
+import promptsData from '../data/prompts.json'
 import type { HomeData } from '../types'
 import { CopyButton } from '../components/CopyButton'
 
@@ -179,7 +180,7 @@ export function ClinicPage({ onNavigate }: { onNavigate: (to: string) => void })
                   onClick={() => onNavigate('/prompts')}
                   className="inline-flex items-center gap-1 text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer"
                 >
-                  <span>去第二卷看全部 39 条</span>
+                  <span>去第二卷看全部 {promptsData.length} 条</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
