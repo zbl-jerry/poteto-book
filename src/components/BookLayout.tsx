@@ -213,17 +213,25 @@ export function BookLayout({
       </nav>
 
       {/* Footer Attribution */}
-      <div className="px-5 py-3.5 border-t border-[var(--border)] text-[11px] text-[var(--subtle)] flex items-center justify-between">
+      <div className="px-5 py-3.5 border-t border-[var(--border)] text-[11px] text-[var(--subtle)] flex items-center justify-between gap-2">
         <a
           href="https://x.com/poteto"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 hover:text-[var(--accent)] transition-colors font-mono-code"
         >
-          <span>追踪 @poteto</span>
+          <span>@poteto</span>
           <ExternalLink className="w-3 h-3" />
         </a>
-        <span className="font-mono-code">2026 Ed.</span>
+        <a
+          href="https://github.com/zbl-jerry/poteto-book"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 hover:text-[var(--ink)] transition-colors font-mono-code"
+        >
+          <span>GitHub</span>
+          <ExternalLink className="w-3 h-3" />
+        </a>
       </div>
     </div>
   )
@@ -391,6 +399,19 @@ export function BookLayout({
                 <Moon className="w-3.5 h-3.5" />
               </button>
             </div>
+            {/* GitHub Repo Link */}
+            <a
+              href="https://github.com/zbl-jerry/poteto-book"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="GitHub 仓库"
+              aria-label="GitHub 仓库"
+              className="p-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--subtle)] hover:text-[var(--ink)] hover:border-[var(--border-strong)] transition-colors"
+            >
+              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0.297C5.37 0.297 0 5.67 0 12.297c0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+              </svg>
+            </a>
           </div>
         </header>
 
@@ -412,7 +433,18 @@ export function BookLayout({
               </a>{' '}
               在 X 与公开演讲中的 Agent 工程实践
             </span>
-            <span className="font-mono-code text-[11px]">按 ⌘K 随时检索全书</span>
+            <span className="inline-flex items-center gap-3 font-mono-code text-[11px]">
+              <a
+                href="https://github.com/zbl-jerry/poteto-book"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--ink-2)] hover:text-[var(--accent)] underline underline-offset-2"
+              >
+                GitHub 仓库
+              </a>
+              <span>·</span>
+              <span>按 ⌘K 检索全书</span>
+            </span>
           </div>
         </footer>
       </div>
