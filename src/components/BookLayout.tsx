@@ -223,15 +223,26 @@ export function BookLayout({
           <span>@poteto</span>
           <ExternalLink className="w-3 h-3" />
         </a>
-        <a
-          href="https://github.com/zbl-jerry/poteto-book"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 hover:text-[var(--ink)] transition-colors font-mono-code"
-        >
-          <span>GitHub</span>
-          <ExternalLink className="w-3 h-3" />
-        </a>
+        <div className="flex items-center gap-2.5">
+          <a
+            href="https://github.com/cursor/plugins/tree/main/pstack"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 hover:text-[var(--accent)] transition-colors font-mono-code"
+          >
+            <span>pstack</span>
+            <ExternalLink className="w-3 h-3" />
+          </a>
+          <a
+            href="https://github.com/zbl-jerry/poteto-book"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 hover:text-[var(--ink)] transition-colors font-mono-code"
+          >
+            <span>GitHub</span>
+            <ExternalLink className="w-3 h-3" />
+          </a>
+        </div>
       </div>
     </div>
   )
@@ -433,14 +444,23 @@ export function BookLayout({
               </a>{' '}
               在 X 与公开演讲中的 Agent 工程实践
             </span>
-            <span className="inline-flex items-center gap-3 font-mono-code text-[11px]">
+            <span className="inline-flex flex-wrap items-center justify-center gap-3 font-mono-code text-[11px]">
+              <a
+                href="https://github.com/cursor/plugins/tree/main/pstack"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--ink-2)] hover:text-[var(--accent)] underline underline-offset-2"
+              >
+                pstack 技能仓库
+              </a>
+              <span>·</span>
               <a
                 href="https://github.com/zbl-jerry/poteto-book"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[var(--ink-2)] hover:text-[var(--accent)] underline underline-offset-2"
               >
-                GitHub 仓库
+                poteto-book 仓库
               </a>
               <span>·</span>
               <span>按 ⌘K 检索全书</span>
