@@ -1,0 +1,96 @@
+import { useEffect, useState } from 'react'
+import { useHashRoute } from './lib/router'
+import { BookLayout, type FontScale, type ThemeMode } from './components/BookLayout'
+import { SearchModal } from './components/SearchModal'
+import { HomePage } from './pages/HomePage'
+import { ClinicPage } from './pages/ClinicPage'
+import { ArticlesListPage, ArticleDetailPage } from './pages/ArticlesPage'
+import { PromptsListPage, PromptDetailPage } from './pages/PromptsPage'
+import { InterviewsListPage, InterviewDetailPage } from './pages/InterviewsPage'
+import { PstackPage } from './pages/PstackPage'
+import { GrovePage } from './pages/GrovePage'
+import { GlossaryPage } from './pages/GlossaryPage'
+import { SourcesPage } from './pages/SourcesPage'
+
+function loadStorage<T extends string>(key: string, fallback: T): T {
+  try {
+    const v = localStorage.getItem(key)
+    return (v as T) || fallback
+  } catch {
+    return fallback
+  }
+}
+
+export function App() {
+  const { path, go } = useHashRoute()
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [theme, setTheme] = useState<ThemeMode>(() => loadStorage('poteto-book-theme', 'paper'))
+  const [fontScale, setFontScale] = useState<FontScale>(() =>
+    loadStorage('poteto-book-font', 'md')
+  )
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+    try {
+      localStorage.setItem('poteto-book-theme', theme)
+    } catch {}
+  }, [theme])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('poteto-book-font', fontScale)
+    } catch {}
+  }, [fontScale])
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setSearchOpen((v) => !v)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
+
+  const renderPage = () => {
+    if (path === '/' || path === '') return <HomePage onNavigate={go} />
+    if (path === '/clinic') return <ClinicPage onNavigate={go} />
+    if (path === '/articles') return <ArticlesListPage onNavigate={go} />
+    if (path.startsWith('/articles/')) {
+      return <ArticleDetailPage slug={path.slice('/articles/'.length)} onNavigate={go} />
+    }
+    if (path === '/prompts') return <PromptsListPage onNavigate={go} />
+    if (path.startsWith('/prompts/')) {
+      return <PromptDetailPage slug={path.slice('/prompts/'.length)} onNavigate={go} />
+    }
+    if (path === '/interviews') return <InterviewsListPage onNavigate={go} />
+    if (path.startsWith('/interviews/')) {
+      return <InterviewDetailPage slug={path.slice('/interviews/'.length)} onNavigate={go} />
+    }
+    if (path === '/pstack') return <PstackPage />
+    if (path === '/grove') return <GrovePage />
+    if (path === '/glossary') return <GlossaryPage />
+    if (path === '/sources') return <SourcesPage />
+    return <HomePage onNavigate={go} />
+  }
+
+  return (
+    <>
+      <BookLayout
+        path={path}
+        onNavigate={go}
+        onOpenSearch={() => setSearchOpen(true)}
+        theme={theme}
+        onChangeTheme={setTheme}
+        fontScale={fontScale}
+        onChangeFontScale={setFontScale}
+      >
+        {renderPage()}
+      </BookLayout>
+      <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} onNavigate={go} />
+    </>
+  )
+}
+
+export default App

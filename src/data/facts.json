@@ -1,0 +1,162 @@
+[
+  {
+    "source": "Latent Space · 2026-12-04",
+    "items": [
+      {
+        "value": "11,000",
+        "label": "团队单月 PR 数",
+        "note": "上月推到生产的 PR 总数",
+        "linkLabel": "看 00:15:30",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=930s"
+      },
+      {
+        "value": "不到 20%",
+        "label": "其中新功能占比",
+        "note": "其余是打磨、bug、可靠性、性能",
+        "linkLabel": "看 00:15:41",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=941s"
+      },
+      {
+        "value": "约 100 个",
+        "label": "技能数量的实用上限",
+        "note": "Matt：「the absolute maximum」",
+        "linkLabel": "看 00:22:44",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=1364s"
+      },
+      {
+        "value": "10–15 个",
+        "label": "个人 bot 数量",
+        "note": "Lauren 回答「你有十个、二十个？」时说 10 或 15 个",
+        "linkLabel": "看 00:32:50",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=1970s"
+      }
+    ]
+  },
+  {
+    "source": "Matt Palmer · 2026-11-20",
+    "items": [
+      {
+        "value": "套餐多用 7%，routine 最多多 15%",
+        "label": "harness 优化带来的用量提升",
+        "note": "同事 Sam Sekolin 当周发布的数据",
+        "linkLabel": "看 13:30",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=810s"
+      },
+      {
+        "value": "约 12 个",
+        "label": "Lauren 的 bot 数量",
+        "note": "「I wanna say, 12-ish bots」，并称不需要那么多",
+        "linkLabel": "看 9:31",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=571s"
+      },
+      {
+        "value": "6 个 bot 跑 15–20 个 routine",
+        "label": "用量失控的典型配置",
+        "note": "Matt 观察到的用户常见情况",
+        "linkLabel": "看 14:00",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=840s"
+      },
+      {
+        "value": "16 英寸 2024 M4 Max / 64GB",
+        "label": "Lauren 的机器",
+        "note": "直播中回答硬件提问",
+        "linkLabel": "看 2:01",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=121s"
+      }
+    ]
+  },
+  {
+    "source": "AI Engineer · 2026-11-14",
+    "items": [
+      {
+        "value": "3,000",
+        "label": "个人单月 PR 数",
+        "note": "Lauren 自己上个月推到生产的 PR 数量",
+        "linkLabel": "看 0:42",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=42s"
+      },
+      {
+        "value": "约 0.5%",
+        "label": "PR revert 率",
+        "note": "「steady at about half a percent」，相对比例还在下降",
+        "linkLabel": "看 14:21",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=861s"
+      },
+      {
+        "value": "约每天 1 个",
+        "label": "stable 发版频率",
+        "note": "cut a new stable version about once a day",
+        "linkLabel": "看 13:48",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=828s"
+      },
+      {
+        "value": "227 人",
+        "label": "月度贡献者数",
+        "note": "10 月至少提交 1 个 PR 的人数，含大量 drive-by 贡献者",
+        "linkLabel": "看 14:01",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=841s"
+      },
+      {
+        "value": "3 → 300",
+        "label": "日均 PR 量变化",
+        "note": "2024 年一天 review 同事 3 个 PR，现在约 300 个",
+        "linkLabel": "看 3:34",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=214s"
+      },
+      {
+        "value": "6 个月",
+        "label": "达到千级 PR 所需时间",
+        "note": "作者本人的投入时间，并称读者会更快",
+        "linkLabel": "看 1:42",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=102s"
+      },
+      {
+        "value": "70%",
+        "label": "验证占日常 token 比例",
+        "note": "引用 Cindy 的说法，作者称与自己体感一致",
+        "linkLabel": "看 12:05",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=725s"
+      },
+      {
+        "value": "99%",
+        "label": "被禁用的注释比例",
+        "note": "Grok Bot 中禁掉 99% 的注释",
+        "linkLabel": "看 8:20",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=500s"
+      },
+      {
+        "value": "11,000",
+        "label": "Grok Bot 团队单月交付到生产环境的 PR 数",
+        "note": "其中新功能占比不到 20%，其余是修 bug、打磨、可靠性与性能；回滚率约 0.5%。",
+        "linkLabel": "看 13:39",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=819s"
+      }
+    ]
+  },
+  {
+    "source": "Y Combinator（The Lightcone） · 2026-11-14",
+    "items": [
+      {
+        "value": "此前 2,000+/月，现在 4,000+",
+        "label": "个人 PR 量（访谈中提问口径）",
+        "note": "Jared 提问：「你之前是 2,000 多，现在超过 4,000？」",
+        "linkLabel": "看 22:35",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=1355s"
+      },
+      {
+        "value": "4,000",
+        "label": "个人单月 PR 数",
+        "note": "Roman：「Lauren is putting up 4,000 PRs a month」",
+        "linkLabel": "看 52:20",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=3140s"
+      },
+      {
+        "value": "200 条",
+        "label": "单个功能的协作消息数",
+        "note": "整套功能在一个 200 条消息的 Slack thread 内完成",
+        "linkLabel": "看 25:09",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=1509s"
+      }
+    ]
+  }
+]

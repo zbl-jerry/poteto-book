@@ -1,0 +1,1598 @@
+[
+  {
+    "slug": "why-ai-agents-are-turning-into-bots-lauren-tan-and-matt-palmer",
+    "title": "为什么 AI Agent 正在变成 Bot：Grok Bot 1.0 深潜",
+    "titleEn": "Why AI Agents Are Turning Into Bots — Lauren Tan & Matt Palmer",
+    "format": "播客对谈",
+    "channel": "Latent Space",
+    "date": "2026-12-04",
+    "duration": "1:02:38",
+    "speakers": "主持：Latent Space（转录中称 Sean / Max）；嘉宾：Lauren Tan、Matt Palmer（SpaceX SI，Grok Bot）",
+    "sourceUrl": "https://www.youtube.com/watch?v=wyM8cSv85hk",
+    "summary": "11,000 个 PR 不等于 11,000 个功能——不到 20% 用于新功能；Lauren 说 pstack 会越缩越小、甚至消失，因为真正的瓶颈已经从写代码变成 intent；她最爱的技能是一句话的 in-your-own-words，让 agent 先用自己的话把需求复述回来。",
+    "metrics": [
+      {
+        "label": "团队单月 PR 数",
+        "value": "11,000",
+        "note": "上月推到生产的 PR 总数"
+      },
+      {
+        "label": "其中新功能占比",
+        "value": "不到 20%",
+        "note": "其余是打磨、bug、可靠性、性能"
+      },
+      {
+        "label": "技能数量的实用上限",
+        "value": "约 100 个",
+        "note": "Matt：「the absolute maximum」"
+      },
+      {
+        "label": "个人 bot 数量",
+        "value": "10–15 个",
+        "note": "Lauren 回答「你有十个、二十个？」时说 10 或 15 个"
+      },
+      {
+        "label": "收购与用户数据（主持人开场）",
+        "value": "600 亿美元收购；9 月 40 万周活，10 月 80 万付费周活",
+        "note": "主持人介绍 SpaceX 收购 Cursor 与 Grok Bot 增长数据"
+      }
+    ],
+    "insights": [
+      {
+        "heading": "采用分级别",
+        "timestamp": "00:10:20",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=620s",
+        "text": "一级是接上连接器后直接问问题；二级是审视自己每天的工作，问「如果我要招人做这件事，能不能招个 bot」；三级是一队 bot 互相交接；四级才轮到「工厂」——从想法到写码、部署、监控、修 bug 全自动。"
+      },
+      {
+        "heading": "1.0 最让他兴奋的是主动性",
+        "timestamp": "00:12:07",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=727s",
+        "text": "bot 接上了足够多的东西，就不再因为缺信息而残缺，能替不在场的人抓信息（例如它替你开会时听到与性能相关的想法）。"
+      },
+      {
+        "heading": "会议功能的价值不是录音，而是它同时在会议聊天里",
+        "timestamp": "00:13:59",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=839s",
+        "text": "你可以让它去查某人上周在 X 说了什么，相当于随时有一个 Jamie。"
+      },
+      {
+        "heading": "",
+        "timestamp": "00:15:30",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=930s",
+        "text": "11,000 个 PR 不等于 11,000 个功能，绝大多数是打磨、修 bug、可靠性与性能；团队对产品开发有纪律。"
+      },
+      {
+        "heading": "",
+        "timestamp": "00:16:43",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=1003s",
+        "text": "Lauren 预期 pstack 会越缩越小，甚至删掉技能，因为模型越来越强；长期会「消散」成只剩原则类技能。"
+      },
+      {
+        "heading": "她现在最爱的技能是 in-your-own-words",
+        "timestamp": "00:17:24",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=1044s",
+        "text": "只有一句话，让 agent 用自己的话复述你的需求；因为 agent 默认就能写出不错的代码，瓶颈变成了 intent——它到底有没有听懂、在不在做对的东西。"
+      },
+      {
+        "heading": "",
+        "timestamp": "00:18:16",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=1096s",
+        "text": "Matt 认为这是给 coding agent 最被低估的建议之一：模型会自己跑上几小时几天，所以开工前先确认它理解了你要什么；最好的情况是它反过来帮你把想法说清楚，包括你没想到的问题。"
+      },
+      {
+        "heading": "技能不是越多越好",
+        "timestamp": "00:22:06",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=1326s",
+        "text": "所有技能的名字与描述都进上下文，技能多到一定程度会互相挤占，连描述都会被截断。"
+      },
+      {
+        "heading": "",
+        "timestamp": "00:22:44",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=1364s",
+        "text": "Matt 给出的实用上限是约 100 个技能，再多就会溢出上下文窗口；技能之间还存在「幽灵作用」，别的技能的存在会影响你这个技能。"
+      },
+      {
+        "heading": "pstack 的对策",
+        "timestamp": "00:22:57",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=1377s",
+        "text": "技能都带 disable-model-invocation，让描述不自动注入、改成按需 opt-in；正文尽量短，把细节放进 references 与 assets。（仓库 0.15.51 里 60 个技能目录有 59 个带此字段，setup-pstack 是唯一例外，因为它要按用户话语自动加载。）"
+      },
+      {
+        "heading": "",
+        "timestamp": "00:25:07",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=1507s",
+        "text": "很多技能本质是保存好的 prompt；早期技能更偏「怎么做」（先跑这个命令、再跑那个），模型变强之后技能可以大幅缩小。"
+      },
+      {
+        "heading": "",
+        "timestamp": "00:25:44",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=1544s",
+        "text": "对人类易读的技能不等于对 agent 表现更好；真正当技能是基础设施用时，就该做 eval 与 ablation。"
+      },
+      {
+        "heading": "",
+        "timestamp": "00:27:02",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=1622s",
+        "text": "pstack 的 eval playbook 会和你一起建 rubric，用 LLM 当裁判跑评测，并引入不同模型家族的裁判交叉比较，因为模型偏向自家输出。"
+      },
+      {
+        "heading": "",
+        "timestamp": "00:28:41",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=1721s",
+        "text": "把「我遇到过的 bug」列成清单写成技能是过拟合；应该从具体事故里提炼成更高层的原则（如 attack the premise），而不是记流水账。"
+      },
+      {
+        "heading": "",
+        "timestamp": "00:30:23",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=1823s",
+        "text": "AI engineer / harness engineer 的工作，就是做那些还没被训练进模型的东西；被训练进去之后这层就该变薄甚至删掉——system prompt 与 skill 本质上都是 bug fix。"
+      },
+      {
+        "heading": "",
+        "timestamp": "00:31:44",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=1904s",
+        "text": "现在 harness 在替模型扛一部分；半年到一年后 harness 会继续缩小，但新的产品体验仍可能需要自定义 harness。"
+      },
+      {
+        "heading": "模型目前不擅长 identity",
+        "timestamp": "00:33:15",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=1995s",
+        "text": "在 multiplayer 场景里分不清谁在说话，也读不出社交线索（谁是 head of product、谁只是路过的实习生），这部分要靠 harness 补。"
+      },
+      {
+        "heading": "",
+        "timestamp": "00:48:47",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=2927s",
+        "text": "用 feature flag + 内部 dogfooding 解决设计分歧：先藏在 flag 后让人试用，没有内部 PMF 就不发；11,000 个 PR 的同时也在不断 unshipping。"
+      },
+      {
+        "heading": "",
+        "timestamp": "00:53:11",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=3191s",
+        "text": "Lauren 年初处于 burnout，现在被重新充电；她的担忧是 AI engineering 圈跑得太前面，需要带着同理心把其他人一起带上，而不是只讲魔法。"
+      },
+      {
+        "heading": "「生产力剧场」",
+        "timestamp": "00:55:55",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=3355s",
+        "text": "搭了一整套工厂，问它这周产出了什么却没有答案；判断标准永远是「你 ship 了什么」。"
+      },
+      {
+        "heading": "关于重写 Grok Bot",
+        "timestamp": "00:59:23",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=3563s",
+        "text": "诚实的答案是它一直在被重写——必须持续重新发明，否则就是在为六个月前造工具，而不是为六个月后造。"
+      }
+    ],
+    "quotes": [
+      {
+        "en": "we shipped 11,000 pull requests last month. That does not mean we have 11,000 new features.",
+        "zh": "我们上个月交付了 11,000 个 PR，但这并不意味着我们做了 11,000 个新功能。",
+        "timestamp": "00:15:30",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=930s"
+      },
+      {
+        "en": "only maybe, like, less than 20% of those PRs go to new features",
+        "zh": "这些 PR 里大概只有不到 20% 是用于开发新功能的。",
+        "timestamp": "00:15:41",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=941s"
+      },
+      {
+        "en": "in the long term that skill plugin's gonna shrink and shrink and shrink",
+        "zh": "从长期来看，那个 skill 插件会变得越来越小、越来越精简。",
+        "timestamp": "00:16:53",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=1013s"
+      },
+      {
+        "en": "the bottleneck has really become intent",
+        "zh": "真正的瓶颈已经变成了「意图（intent）」本身。",
+        "timestamp": "00:17:39",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=1059s"
+      },
+      {
+        "en": "I think the practical 100 skills is, is, like, the, the absolute maximum.",
+        "zh": "我觉得在实际使用中，100 个 skill 基本就是绝对上限了。",
+        "timestamp": "00:22:44",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=1364s"
+      },
+      {
+        "en": "all the system prompt stuff is just bug fixes, and all the skill stuff is just bug fixes because the model doesn't do it yet.",
+        "zh": "所有系统提示词的东西本质上都是补丁，所有 skill 也都是补丁——只是因为模型现在还做不到。",
+        "timestamp": "00:30:40",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=1840s"
+      },
+      {
+        "en": "you have spent a hundred billion tokens this week. What did you ship?",
+        "zh": "你这周烧了一千亿个 token，那你到底交付了什么？",
+        "timestamp": "00:55:15",
+        "url": "https://www.youtube.com/watch?v=wyM8cSv85hk&t=3315s"
+      }
+    ],
+    "topics": [
+      "agents 到 bots 的演化",
+      "Grok Bot 1.0",
+      "采用的四级阶梯",
+      "11,000 PR 的构成",
+      "技能的规模上限与上下文污染",
+      "disable-model-invocation",
+      "技能 eval 与跨家族裁判",
+      "harness 会缩小",
+      "identity 与 multiplayer 难点",
+      "feature flag 与 unshipping",
+      "生产力剧场"
+    ]
+  },
+  {
+    "slug": "grok-bot-q-and-a-with-lauren-tan",
+    "title": "Grok Bot 问答：Lauren Tan 与 Matt Palmer 直播",
+    "titleEn": "Grok Bot Q&A with Lauren Tan",
+    "format": "深度访谈",
+    "channel": "Matt Palmer",
+    "date": "2026-11-20",
+    "duration": "1:26:32",
+    "speakers": "Matt Palmer（主持）；Lauren Tan（嘉宾，Grok Bot 团队）",
+    "sourceUrl": "https://www.youtube.com/watch?v=doLKqG8TefU",
+    "summary": "Grok Bot 1.0 发布周的开放问答：会议参与、电话与 iMessage、Slack 与团队 bot、模板、Tailscale 接入本地 MCP、用量诊断，以及最有价值的一条工程建议——把长期稳定的行为写成技能并存进 Git（Origin/GitHub），把它从 context window 移到「自己的真相」里以避免长期上下文漂移。",
+    "metrics": [
+      {
+        "label": "harness 优化带来的用量提升",
+        "value": "套餐多用 7%，routine 最多多 15%",
+        "note": "同事 Sam Sekolin 当周发布的数据"
+      },
+      {
+        "label": "Lauren 的 bot 数量",
+        "value": "约 12 个",
+        "note": "「I wanna say, 12-ish bots」，并称不需要那么多"
+      },
+      {
+        "label": "用量失控的典型配置",
+        "value": "6 个 bot 跑 15–20 个 routine",
+        "note": "Matt 观察到的用户常见情况"
+      },
+      {
+        "label": "Lauren 的机器",
+        "value": "16 英寸 2024 M4 Max / 64GB",
+        "note": "直播中回答硬件提问"
+      },
+      {
+        "label": "直播同时在线观看",
+        "value": "28k",
+        "note": "Matt 提到「I was hopeful we hit 28k views」"
+      }
+    ],
+    "insights": [
+      {
+        "heading": "1.0 的功能里 Lauren 最喜欢购物与会议",
+        "timestamp": "0:39",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=39s",
+        "text": "bot 能加入 Google Meet / Zoom，记笔记，还能在会议聊天里被 @ 后直接去执行（查 Notion、翻 Slack）并回复。"
+      },
+      {
+        "heading": "",
+        "timestamp": "3:54",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=234s",
+        "text": "用量可以在 settings → usage and billing → Grok Bot usage 里按 bot 拆分查看；她给的第一条省钱建议是合并或减少 routines。"
+      },
+      {
+        "heading": "被低估的是 webhook",
+        "timestamp": "4:36",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=276s",
+        "text": "routine 按时间醒（不管有没有变化都烧 token），webhook 由外部事件触发，只在真有事时唤醒 bot。"
+      },
+      {
+        "heading": "",
+        "timestamp": "5:21",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=321s",
+        "text": "期待 MCP events 规范，让 bot 只在真实事件发生时醒来，而不是每小时轮询日历。"
+      },
+      {
+        "heading": "跨账号分享用模板",
+        "timestamp": "6:10",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=370s",
+        "text": "把 bot 转成 template，生成一份不含隐私的公开副本，对方一键安装。"
+      },
+      {
+        "heading": "",
+        "timestamp": "7:38",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=458s",
+        "text": "bot 可以拿到自己的邮箱（mail.grokbot.com），一两周前上线了打电话能力，可以代你打给牙医、保险公司，能应对电话按键菜单，也能把通话转交给你的手机号；你可以实时看转写并随时接管。"
+      },
+      {
+        "heading": "",
+        "timestamp": "9:31",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=571s",
+        "text": "Lauren 自己有约 12 个 bot，但她的判断是「不需要那么多」，一个主力 bot 就能做很多事。"
+      },
+      {
+        "heading": "",
+        "timestamp": "10:31",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=631s",
+        "text": "Tailscale 集成让家里/局域网里的机器（如 Mac mini）跑 MCP server 并被 bot 直接调用；有用户每晚用它配合 Plex 给孩子排睡前歌单，也有人用它做家庭网络诊断。"
+      },
+      {
+        "heading": "harness 优化当周上线",
+        "timestamp": "13:24",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=804s",
+        "text": "同样套餐多用 7%，routine 运行最多省 15%；用量失控的两大来源是 routine 太多和单次 routine 干的活太重，第三是把巨大文档/CSV 塞进上下文。"
+      },
+      {
+        "heading": "长期上下文漂移的应对",
+        "timestamp": "17:49",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=1069s",
+        "text": "让 bot 为稳定重复的事写一个 skill，并把 skill 存到 Origin 或 GitHub 做版本管理；行为因此稳定，因为你把这段规则移出了上下文窗口。"
+      },
+      {
+        "heading": "bot 数量走过一条「中二曲线」",
+        "timestamp": "19:47",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=1187s",
+        "text": "先是 0 个，然后多到管不过来，最后回到「把 bot 当工具」——反复要解决的问题才配一个常驻 bot，一次性的任务用完就丢。"
+      },
+      {
+        "heading": "",
+        "timestamp": "22:19",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=1339s",
+        "text": "可以指定一个 primary bot（带星标），定位是 chief of staff。"
+      },
+      {
+        "heading": "Cursor Cloud Agent 与 bot 的分工",
+        "timestamp": "23:13",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=1393s",
+        "text": "cloud agent 有自己的机器，是 bot 的「小帮手」，干完一个任务就消失，也是 bot 做多任务并行、分离上下文的方式。"
+      },
+      {
+        "heading": "coding harness 其实非常擅长复杂工作",
+        "timestamp": "24:12",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=1452s",
+        "text": "Matt 的视频剪辑流程就是 Grok Bot → Cursor cloud agents → 自建后端。"
+      },
+      {
+        "heading": "最大的反模式是不够有野心",
+        "timestamp": "31:23",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=1883s",
+        "text": "只把 Grok Bot 当聊天机器人用，就把它「有自己的电脑、能主动行动、能用工具和浏览器」的能力全浪费了。"
+      },
+      {
+        "heading": "",
+        "timestamp": "33:20",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=2000s",
+        "text": "另一个反模式是每五分钟跑一次 routine——应该先想清楚你到底在跑什么。"
+      },
+      {
+        "heading": "Matt 的底线",
+        "timestamp": "33:45",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=2025s",
+        "text": "不要把沟通外包给 AI。写作是思考，把 bot 的输出直接发出去就是 slop in, slop out。"
+      },
+      {
+        "heading": "Lauren 同样不用 bot 写作",
+        "timestamp": "34:14",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=2054s",
+        "text": "语音模式会变成「一串快问快答」，而打字会强迫大脑想清楚自己要说什么；写作是专注与深度工作。"
+      },
+      {
+        "heading": "Grok Bot 不是 chatbot",
+        "timestamp": "36:01",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=2161s",
+        "text": "chatbot 是 LLM 的第一版形态，而队友是接了连接器、routines、Slack、会议之后替你做事的东西。"
+      },
+      {
+        "heading": "什么能给 bot",
+        "timestamp": "1:04:20",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=3860s",
+        "text": "能放进密码管理器的信息可以放进 bot 的 vault（bot 本身看不到密码）；但永远不要把敏感信息粘进聊天，也不要粘进终端。"
+      }
+    ],
+    "quotes": [
+      {
+        "en": "you've basically moved that out of the context window into its own truth",
+        "zh": "你本质上是把那些信息从上下文窗口里挪了出去，放进了它自己的单一事实来源里。",
+        "timestamp": "18:40",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=1120s"
+      },
+      {
+        "en": "the advantage of Grokbot and having its own computer, it's very agentic",
+        "zh": "Grokbot 以及它拥有独立电脑的优势在于，它具备极强的自主代理（agentic）能力。",
+        "timestamp": "31:47",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=1907s"
+      },
+      {
+        "en": "I think an anti-pattern is just, like, slop in, slop out.",
+        "zh": "我觉得一个典型的反模式就是「垃圾输入，垃圾输出（slop in, slop out）」。",
+        "timestamp": "34:10",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=2050s"
+      },
+      {
+        "en": "for me, writing is like a form of thinking",
+        "zh": "对我来说，写作本身就是一种思考方式。",
+        "timestamp": "34:21",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=2061s"
+      },
+      {
+        "en": "You should get 7% more usage out of your plan and up to 15% more on routine runs.",
+        "zh": "你的套餐整体能多用出约 7% 的额度，而在常规任务上最高能多省出 15%。（Grok Bot 实测优化）",
+        "timestamp": "13:30",
+        "url": "https://www.youtube.com/watch?v=doLKqG8TefU&t=810s"
+      }
+    ],
+    "topics": [
+      "Grok Bot 1.0 功能",
+      "会议参与",
+      "电话与 iMessage",
+      "Slack 与团队 bot",
+      "bot 模板与分享",
+      "Tailscale / 本地 MCP",
+      "用量与 routine 成本",
+      "上下文漂移与技能",
+      "bot 数量的取舍",
+      "反模式与写作"
+    ]
+  },
+  {
+    "slug": "all-code-is-slop-except-mine-lauren-tan-spacexsi",
+    "title": "所有代码都是屎山（除了我写的）——Lauren Tan @ SpaceX SI",
+    "titleEn": "All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI",
+    "format": "大会演讲",
+    "channel": "AI Engineer",
+    "date": "2026-11-14",
+    "duration": "17:31",
+    "speakers": "Lauren Tan（poteto），Grok Bot 团队 / SpaceX SI；单人主题演讲",
+    "sourceUrl": "https://www.youtube.com/watch?v=O_zcc6Xl12g",
+    "summary": "Lauren Tan 用 Grok Bot 团队一个月 11,000 个 PR、revert 率稳定在约 0.5% 的实战数据，论证应把时间投在「倒金字塔」的顶层（最宽处）——代码库、架构、lint、类型、测试这些确定性约束——再叠加运行时与形式化验证，最后才写少量规则/技能文本。",
+    "metrics": [
+      {
+        "label": "个人单月 PR 数",
+        "value": "3,000",
+        "note": "Lauren 自己上个月推到生产的 PR 数量"
+      },
+      {
+        "label": "团队单月 PR 数",
+        "value": "11,000",
+        "note": "Grok Bot 团队上个月推到生产的 PR 总数"
+      },
+      {
+        "label": "PR revert 率",
+        "value": "约 0.5%",
+        "note": "「steady at about half a percent」，相对比例还在下降"
+      },
+      {
+        "label": "stable 发版频率",
+        "value": "约每天 1 个",
+        "note": "cut a new stable version about once a day"
+      },
+      {
+        "label": "月度贡献者数",
+        "value": "227 人",
+        "note": "10 月至少提交 1 个 PR 的人数，含大量 drive-by 贡献者"
+      },
+      {
+        "label": "日均 PR 量变化",
+        "value": "3 → 300",
+        "note": "2024 年一天 review 同事 3 个 PR，现在约 300 个"
+      },
+      {
+        "label": "达到千级 PR 所需时间",
+        "value": "6 个月",
+        "note": "作者本人的投入时间，并称读者会更快"
+      },
+      {
+        "label": "验证占日常 token 比例",
+        "value": "70%",
+        "note": "引用 Cindy 的说法，作者称与自己体感一致"
+      },
+      {
+        "label": "被禁用的注释比例",
+        "value": "99%",
+        "note": "Grok Bot 中禁掉 99% 的注释"
+      }
+    ],
+    "insights": [
+      {
+        "heading": "",
+        "timestamp": "0:42",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=42s",
+        "text": "她上个月自己往生产推了 3,000 个 PR。在 agents 之前，团队并不关心代码量，只关心离群值。"
+      },
+      {
+        "heading": "核心论点",
+        "timestamp": "1:11",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=71s",
+        "text": "软件工程师的元技能，是在大幅提高生产力的同时维持甚至提高代码质量。"
+      },
+      {
+        "heading": "倒金字塔",
+        "timestamp": "2:03",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=123s",
+        "text": "前两层是确定性的（API 设计、架构、重构、lint、类型系统、编译器、测试），第三层是运行时与形式化验证，最上层只放需要判断的少量 prose（rules、skills、agents.md）。时间应按此比例分配。"
+      },
+      {
+        "heading": "",
+        "timestamp": "3:15",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=195s",
+        "text": "每次纠正 agent 时，先想能不能把它变成确定性检查，而不是往 rules 或 agents.md 再加一行；写在代码里可复现得多。"
+      },
+      {
+        "heading": "代码库像花园",
+        "timestamp": "3:34",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=214s",
+        "text": "2024 年一天看同事写的 3 个 PR，现在一天约 300 个；任何 workaround、反模式、废弃代码都会被下一个 agent 当成既有范式复制扩散。"
+      },
+      {
+        "heading": "",
+        "timestamp": "5:00",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=300s",
+        "text": "Grok Bot 自研的客户端框架 Dune（可理解为 Electron 版 Next.js），技术本身不新，价值在于把做桌面应用的教训编码成约束与 lint。"
+      },
+      {
+        "heading": "",
+        "timestamp": "5:26",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=326s",
+        "text": "凡是「需要细腻判断才能用好」的 API 都会产生 slop，典型是 React 的 useEffect；Dune 的做法是在产品代码里直接禁用它，只允许出现在 Dune API 内部，问题被分类消灭，不再进 code review。"
+      },
+      {
+        "heading": "用目录结构传递上下文",
+        "timestamp": "6:10",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=370s",
+        "text": "electron/renderer 与 electron/main 两个顶层目录，互相 import 被依赖图分析器和 lint 规则禁止。这是从 Cursor 学到的教训——main 线程代码被 import 进 renderer 会造成 long task 和卡顿。"
+      },
+      {
+        "heading": "",
+        "timestamp": "6:56",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=416s",
+        "text": "agent 会把 markdown 当成写「不照做的理由」的地方，也会对你的一次小更正过度外推，把它当成永不破裂的硬规则。"
+      },
+      {
+        "heading": "",
+        "timestamp": "7:25",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=445s",
+        "text": "Cursor 时期 agent 爱用 setTimeout / requestAnimationFrame / requestIdleCallback 打补丁，实质是在弥补 VS Code 命令式风格与 React 声明式风格的架构冲突；结果大量定时器反复创建销毁，触发 major GC 与卡顿，还留下代码注释为这些补丁辩护。"
+      },
+      {
+        "heading": "Grok Bot 决定禁掉 99% 的注释",
+        "timestamp": "8:20",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=500s",
+        "text": "注释容易过期、没人读、给 agent 留了「因为难所以不做对的事」的逃生口，而且不可强制。"
+      },
+      {
+        "heading": "",
+        "timestamp": "9:01",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=541s",
+        "text": "lint 规则的错误信息要直接告诉 agent 去修根因、修真正的问题，而不是绕过它。"
+      },
+      {
+        "heading": "",
+        "timestamp": "9:27",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=567s",
+        "text": "把纠正变成检查做到足够多次之后，code review 要盯的东西越来越少，最后 agent 可以自己合并大部分 PR。"
+      },
+      {
+        "heading": "code review 已经收缩成看验证产物",
+        "timestamp": "9:40",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=580s",
+        "text": "视频、截图、图、形式化验证结果。"
+      },
+      {
+        "heading": "",
+        "timestamp": "10:02",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=602s",
+        "text": "运行时验证 = 给 agent 自己跑代码并使用人类开发者的调试工具（如 Chrome DevTools Protocol）的能力。"
+      },
+      {
+        "heading": "",
+        "timestamp": "10:10",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=610s",
+        "text": "运行时验证技能里的 feature map 是「用户视角的功能地图」，提供共享词汇，agent 不必再猜「左边栏那个东西」；配合自定义 CLI 复用 driver，省 token 且可测试。"
+      },
+      {
+        "heading": "",
+        "timestamp": "10:50",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=650s",
+        "text": "开始用 TLA+ 对多设备多平台通知这类主要用户流做 model checking，用 Lean 验证自研虚拟化库不出闪烁/抖动；已发现若干 bug，但不是银弹，只是又一层工具。"
+      },
+      {
+        "heading": "",
+        "timestamp": "11:35",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=695s",
+        "text": "也在试 UI 的 property-based testing，用 Bombadil 库，已经抓到几个 UI bug。"
+      },
+      {
+        "heading": "Cindy 的例子",
+        "timestamp": "12:05",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=725s",
+        "text": "6 个月前她无法信任 agent，因为总有 subtle bug 被合入；现在她每天 70% 的 token 花在验证上——这与 Lauren 自己的体感一致。"
+      },
+      {
+        "heading": "",
+        "timestamp": "12:30",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=750s",
+        "text": "这些手段都不是新技术，只是过去太贵、太难写难维护；agents 把成本大幅压低，所以进入了测试与验证的黄金时代。"
+      },
+      {
+        "heading": "",
+        "timestamp": "13:39",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=819s",
+        "text": "团队上月推了 11,000 个 PR 到生产，约每天切一个 stable 版本，10 月有 227 人至少贡献一个 PR。"
+      },
+      {
+        "heading": "",
+        "timestamp": "14:21",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=861s",
+        "text": "velocity 加速的同时，revert 的相对比例反而更低，稳定在约 0.5%。"
+      },
+      {
+        "heading": "",
+        "timestamp": "14:30",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=870s",
+        "text": "性能没有随代码量退化，启动、开新对话、切换对话都比发布时更快，尽管它仍是 Electron 应用。"
+      },
+      {
+        "heading": "",
+        "timestamp": "16:21",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=981s",
+        "text": "每次发新版本，Grok Bot 会自动起一个 Cursor Project 对整个应用和构建做 fuzz，像真实用户一样使用并找 bug，为每个 bug 开修复 PR 并自动合并。"
+      },
+      {
+        "heading": "",
+        "timestamp": "16:44",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=1004s",
+        "text": "大部分落地的产品代码不再需要深度人工 review，因为代码库本身足够好，PR 默认就是好的。"
+      },
+      {
+        "heading": "警示",
+        "timestamp": "15:40",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=940s",
+        "text": "如果内层编码循环本身产出 slop，自动化这个循环只会生产更多 slop，并需要往里砸更多 token。"
+      }
+    ],
+    "quotes": [
+      {
+        "en": "the job of a software engineer, the meta of being a software engineer is figuring out how to maintain or even improve the quality of your code while massively increasing your productivity",
+        "zh": "软件工程师的本职——或者说当一名软件工程师的「版本答案」——就是想办法在大幅提升生产力的同时，维持甚至提高代码质量。",
+        "timestamp": "1:11",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=71s"
+      },
+      {
+        "en": "one such lesson is that anything that requires nuance to use well often leads to slop",
+        "zh": "我们学到的一条教训是：凡是必须依赖微妙分寸感才能用好的设计，交给 Agent 往往都会产出垃圾代码。",
+        "timestamp": "5:26",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=326s"
+      },
+      {
+        "en": "we decided to just ban 99% of comments",
+        "zh": "我们干脆决定禁止掉 99% 的代码注释。",
+        "timestamp": "8:20",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=500s"
+      },
+      {
+        "en": "at some point you realize there's there's nothing left to review and you can just let agents merge their most of their own pull requests",
+        "zh": "到了某个阶段你会发现已经没什么需要人工审查的了，你可以直接让 Agent 自动合并绝大部分自己的 PR。",
+        "timestamp": "9:27",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=567s"
+      },
+      {
+        "en": "last month, our team shipped a ridiculous 11,000 pull requests to production, which is a wild number",
+        "zh": "上个月，我们团队往生产环境推了离谱的 11,000 个 PR，这数字实在太疯狂了。",
+        "timestamp": "13:39",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=819s"
+      },
+      {
+        "en": "the number of uh PRs that get reverted has actually gotten lower on a relative basis and it's steady at about half a percent",
+        "zh": "按相对比例算，被回滚（revert）的 PR 数量反而下降了，并且稳定在大约 0.5%。",
+        "timestamp": "14:21",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=861s"
+      },
+      {
+        "en": "And if your inner coding loop uh produces slop, then automating that loop just produces more slop",
+        "zh": "如果你的内层编码循环本身就在产出垃圾代码，那么把这套循环自动化只会制造更多垃圾代码。",
+        "timestamp": "15:40",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=940s"
+      },
+      {
+        "en": "when you have solid foundations and good organic architecture, you can turn slop into gold",
+        "zh": "当你有了扎实的工程根基和良好的有机架构，你就能把垃圾代码变成金子。",
+        "timestamp": "16:56",
+        "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g&t=1016s"
+      }
+    ],
+    "topics": [
+      "agent 时代的代码质量",
+      "倒金字塔投入模型",
+      "lint 作为 agent 约束",
+      "Dune / Electron 架构",
+      "运行时验证与 feature map",
+      "TLA+ 与 Lean 形式化验证",
+      "property-based testing",
+      "软件工厂与自动化 fuzz",
+      "PR 吞吐与 revert 率"
+    ]
+  },
+  {
+    "slug": "the-rise-of-ai-coworkers",
+    "title": "AI 同事的崛起",
+    "titleEn": "The Rise Of AI Coworkers",
+    "format": "播客对谈",
+    "channel": "Y Combinator（The Lightcone）",
+    "date": "2026-11-14",
+    "duration": "1:00:06",
+    "speakers": "主持：Garry Tan、Jared Friedman、Craig Cannon；嘉宾：Lauren Tan、Roman Ugarte（Grok Bot 核心团队）",
+    "sourceUrl": "https://www.youtube.com/watch?v=y1-9yeYLJUo",
+    "summary": "Grok Bot 从第一行代码到发布只用七周；Roman 与 Lauren 讲清「AI 同事」的三条设计原则（以 bot 为组织单位、bot 要有自己的电脑和工具、永远在线且主动），以及把 agent 变成可信任同事的信任阶梯、multiplayer 的身份与权限难题，和用 pstack 把人工 review 编码进代码库后「不读 PR 只看产物」的工程闭环。",
+    "metrics": [
+      {
+        "label": "从第一行代码到发布",
+        "value": "七周",
+        "note": "Grok Bot 内部原型到上线"
+      },
+      {
+        "label": "个人 PR 量（访谈中提问口径）",
+        "value": "此前 2,000+/月，现在 4,000+",
+        "note": "Jared 提问：「你之前是 2,000 多，现在超过 4,000？」"
+      },
+      {
+        "label": "个人单月 PR 数",
+        "value": "4,000",
+        "note": "Roman：「Lauren is putting up 4,000 PRs a month」"
+      },
+      {
+        "label": "开发流程演讲播放量",
+        "value": "400 万+",
+        "note": "Jared 提到「over 4 million views」"
+      },
+      {
+        "label": "单个功能的协作消息数",
+        "value": "200 条",
+        "note": "整套功能在一个 200 条消息的 Slack thread 内完成"
+      },
+      {
+        "label": "每日客户反馈量",
+        "value": "数千条",
+        "note": "Sandy 每天处理的反馈量级"
+      }
+    ],
+    "insights": [
+      {
+        "heading": "",
+        "timestamp": "0:28",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=28s",
+        "text": "Grok Bot 是内部孵化项目，从第一行代码到发布只用了七周。"
+      },
+      {
+        "heading": "三条设计原则",
+        "timestamp": "1:09",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=69s",
+        "text": "工作是围绕 bot 组织，而不是围绕 chat 或 file；bot 必须能用和人类一样的工具（所以要给它们自己的电脑，而不是只给 MCP）；bot 永远在线、主动来找你，而不是等你戳它。"
+      },
+      {
+        "heading": "信任是逐级给的",
+        "timestamp": "3:44",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=224s",
+        "text": "先做个人小事 → 给一个 outcome/objective 而不是任务 → 最后给一整个岗位。市场团队已把 Google Ads / Facebook Ads 登录和预算交给 bot，并让它与设计团队的 bot 协作做素材 A/B 测试。"
+      },
+      {
+        "heading": "",
+        "timestamp": "5:08",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=308s",
+        "text": "Lauren 把 Grok Bot 定位成自己的 outer loop：过去要先去 Slack 和同事聊、再手动把上下文复制给 agent；现在 bot 就在工作发生的地方（Slack thread、X），「最后一段路」被自动化。"
+      },
+      {
+        "heading": "bot 怎么切分取决于你的大脑",
+        "timestamp": "6:49",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=409s",
+        "text": "可以横向（每个客户一个 bot）也可以纵向（每个职能一个 bot）；她自己 bot 不多，但有几个专家 bot。"
+      },
+      {
+        "heading": "Roman 的类比",
+        "timestamp": "9:00",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=540s",
+        "text": "招人时你会招一个早上醒来就惦记某个问题的人，而不是一个同时关心 100 件事的超级个体；所以是一小队各自关心一件事的 bot，由最懂该问题的领域专家像带学徒一样管理。"
+      },
+      {
+        "heading": "multiplayer 是未解难题",
+        "timestamp": "14:46",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=886s",
+        "text": "bot 在 Slack thread 里不知道该听谁的，不知道谁是领域专家、谁有决策权，「像 onboard 一个没有 EQ、对房间毫无社交感知的员工」。"
+      },
+      {
+        "heading": "身份与权限的做法是回到「你会怎么对一个人类做」",
+        "timestamp": "16:21",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=981s",
+        "text": "给人一台电脑、给凭证、按角色和资历 scope，信任增加再扩大权限，不必重新发明一套。"
+      },
+      {
+        "heading": "三步信任阶梯",
+        "timestamp": "21:20",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=1280s",
+        "text": "只读、不能行动 → 能端到端完成任务 → 拥有整个工作职责并持续盯着一个 outcome。DataBot（只读数据库、在 Slack 里答疑）与采购 bot 是最成功的 step one。"
+      },
+      {
+        "heading": "Lauren 的真实 loop",
+        "timestamp": "22:56",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=1376s",
+        "text": "在 Slack 里丢一个 X 上的视频链接，问「要支持这个功能得做什么」；bot 起一个 Cursor cloud agent（有自己的 VM 和电脑），在它自己的机器上跑起 Grok Bot app 做原型，带回视频与截图。"
+      },
+      {
+        "heading": "",
+        "timestamp": "25:09",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=1509s",
+        "text": "整个功能在一个 200 条消息的 Slack thread 里完成，她全程没打开 Cursor，也没读 PR，只看产出物。"
+      },
+      {
+        "heading": "能做到这一步靠前期投入",
+        "timestamp": "26:00",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=1560s",
+        "text": "技能要对、代码库要有 guardrail 与约束，把原本花在人工 code review 上的时间编码进代码库、静态分析与工具（如 pstack）。"
+      },
+      {
+        "heading": "",
+        "timestamp": "27:05",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=1625s",
+        "text": "内部仓库装了 pstack，内部版把 poteto mode 改名叫 lauren mode；bot 起的 cloud agent 也能用同一套技能。"
+      },
+      {
+        "heading": "",
+        "timestamp": "27:38",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=1658s",
+        "text": "pstack 受 Garry Tan 的 gstack 启发，比喻是厨师自带的一套刀：每个厨师换厨房都带自己的刀；她鼓励大家 fork 成自己的。"
+      },
+      {
+        "heading": "Roman",
+        "timestamp": "30:49",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=1849s",
+        "text": "过去工程工作是完全单人、私密的，公司其他人学不到；现在发生在 Slack 里公开进行，旁边看到的人第二天就会照做，top 1% 的用法因此能外溢到全公司。"
+      },
+      {
+        "heading": "Grok Bot 桌面端仍是 Electron",
+        "timestamp": "49:18",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=2958s",
+        "text": "显式禁止 main 与 renderer 之间互相 import，因为 renderer 对 long task 极敏感，重活放 renderer 会掉帧。"
+      },
+      {
+        "heading": "",
+        "timestamp": "49:46",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=2986s",
+        "text": "这条规则做进 lint 与依赖图检查后就不再需要想它；结果是多数由 AI 大量编写的应用常见的「先快后烂」没有发生，性能一直稳定。"
+      },
+      {
+        "heading": "Roman",
+        "timestamp": "52:20",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=3140s",
+        "text": "Lauren 一个月 4,000 个 PR；瓶颈已经从工程实现转到团队对齐——roadmap、愿景、什么算好、什么算伟大。"
+      },
+      {
+        "heading": "",
+        "timestamp": "53:46",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=3226s",
+        "text": "Sandy 这条流水线每天吞下数千条客户反馈（产品内、支持渠道、X），小 bug 直接复现、修复、合并，凌晨三点自动发出，没人需要过问。"
+      },
+      {
+        "heading": "但改用户每天看到的核心像素不走自动",
+        "timestamp": "54:24",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=3264s",
+        "text": "靠内部 dogfooding，把改动放得比舒服的时间更久；没有内部 PMF 就不发，只有一半内部 PMF 也不发。"
+      },
+      {
+        "heading": "",
+        "timestamp": "55:05",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=3305s",
+        "text": "她的工厂只朝软件维护方向（性能、bug、体验痛点），不朝 feature 开发；人类判断与 taste 不会过时，因为软件是为人做的。"
+      }
+    ],
+    "quotes": [
+      {
+        "en": "Grokbot is meant to be this product where you can create AI teammates. And we mean that seriously.",
+        "zh": "Grokbot 是一款让你可以真正创建 AI 队友的产品——而且我们是认真的。",
+        "timestamp": "1:09",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=69s"
+      },
+      {
+        "en": "It's as if you were to onboard an employee who has no EQ and no social awareness of the room.",
+        "zh": "这就像入职了一位完全没有情商、也读不懂职场空气的新同事。",
+        "timestamp": "14:46",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=886s"
+      },
+      {
+        "en": "I didn't even look at Cursor for this project. We did it all in this Slack thread. It's got 200 messages",
+        "zh": "这个项目我甚至连 Cursor 都没打开过，全程都在一个 200 条消息的 Slack 讨论串里就做完了。",
+        "timestamp": "25:09",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=1509s"
+      },
+      {
+        "en": "it involves investment into making sure you have the right skills, your code base has good guardrails and constraints",
+        "zh": "这需要持续投入，确保你有合适的 Skill、代码库里装好了靠谱的护栏和硬约束。",
+        "timestamp": "26:00",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=1560s"
+      },
+      {
+        "en": "we explicitly forbid importing between those two things",
+        "zh": "我们用规则明确禁止这两个模块之间互相 import。",
+        "timestamp": "49:18",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=2958s"
+      },
+      {
+        "en": "you can have quality and you can have quantity I think you can have your cake and eat it too",
+        "zh": "质量和数量你是可以兼得的，我觉得鱼和熊掌真的可以同时拥有。",
+        "timestamp": "49:46",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=2986s"
+      },
+      {
+        "en": "Lauren is putting up 4,000 PRs a month",
+        "zh": "Lauren 一个人一个月就能提 4,000 个 PR（嘉宾 Roman Ugarte / 主持 Jared 讨论口径）。",
+        "timestamp": "52:20",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=3140s"
+      },
+      {
+        "en": "I don't think that's going to go out of style personally",
+        "zh": "我个人认为，这种工程品位与基本功永远不会过时。",
+        "timestamp": "55:05",
+        "url": "https://www.youtube.com/watch?v=y1-9yeYLJUo&t=3305s"
+      }
+    ],
+    "topics": [
+      "AI 同事 / AI teammates",
+      "Grok Bot 起源与七周上线",
+      "bot 的身份与权限",
+      "multiplayer agent 协作",
+      "信任阶梯",
+      "Slack 作为 agent 工作场所",
+      "pstack / lauren mode",
+      "Electron 性能约束",
+      "软件工厂与自动化维护",
+      "taste 与人类判断"
+    ]
+  },
+  {
+    "slug": "live-poteto-creator-of-pstack-on-shipping-1-000s-of-prs-a-month-at-space",
+    "title": "直播：pstack 作者 Poteto 谈如何在 SpaceX 每月 ship 上千个 PR",
+    "titleEn": "LIVE: Poteto (creator of pstack) on shipping 1,000's of PR's a month at SpaceX",
+    "format": "播客对谈",
+    "channel": "Matt Pocock",
+    "date": "2026-10-03",
+    "duration": "1:05:36",
+    "speakers": "主持：Matt Pocock（Total TypeScript，X: @mattpocockuk）；嘉宾：Lauren Tan / poteto（Cursor，现 SpaceX AI）",
+    "sourceUrl": "https://www.youtube.com/watch?v=MN9dGgmLyso",
+    "summary": "Matt Pocock 围绕那场「一个月 2,500 个 PR」的爆款演讲做 Q&A：Lauren 讲清信任梯子、verification 与确定性 CLI、把环境当工作，以及内外双循环如何把 bug 报告变成自动 merge 的 PR。",
+    "metrics": [
+      {
+        "label": "",
+        "value": "2,500 PRs",
+        "note": "我上个月如何把 2,500 个 PR ship 到生产"
+      },
+      {
+        "label": "",
+        "value": "~3 million views",
+        "note": "发在 X 上彻底爆了……大约 300 万次浏览"
+      },
+      {
+        "label": "",
+        "value": "8 god files / 10,000+ lines",
+        "note": "最初几版 Grokbot 由大约 8 个 god file 组成，每个至少 1 万行"
+      },
+      {
+        "label": "",
+        "value": "more than 10 chiefs of staff",
+        "note": "我相当于有 10 个以上的 chief of staff，各自负责一个方向"
+      },
+      {
+        "label": "",
+        "value": "30 issues",
+        "note": "如果突然涌来一批 issue，比如一次 30 个"
+      },
+      {
+        "label": "",
+        "value": "10 verifier agents vs 1",
+        "note": "full autopilot 很烧 token，可以把 10 个 verifier agent 调成 1 个"
+      },
+      {
+        "label": "",
+        "value": "25,000-line type file",
+        "note": "TypeScript 有一个 2.5 万行的类型文件（Matt Pocock 的插话）"
+      }
+    ],
+    "insights": [
+      {
+        "heading": "信任梯子从「不想再 micromanage 一个 agent」开始",
+        "timestamp": "1:58",
+        "url": "https://www.youtube.com/watch?v=MN9dGgmLyso&t=118s",
+        "text": "起点不是宏大规划：她离开 Meta 后 burnout 休息一个月，做 side project 时发现自己每天花大量时间盯一个 agent，于是开始把「我会怎么做」写成 skill（早期开源项目 poteto/noodle，里面有 skills 和 brain 目录），这后来成了 pstack 的底子。她也承认当时无法衡量 skill 到底有没有用，属于「飞着盲改」。"
+      },
+      {
+        "heading": "verification 才让 loop 成为 loop；否则你只是人肉代理",
+        "timestamp": "5:03",
+        "url": "https://www.youtube.com/watch?v=MN9dGgmLyso&t=303s",
+        "text": "她形容在 Cursor 做 agents window 性能时，自己是 agent 与 Chrome DevTools 之间的 meat proxy：agent 看不到自己工作的结果，就无法真正迭代。能自己跑、自己抓 trace 之后才有 loop，也才谈得上 hill climbing——给一个评分 rubric，让它不断朝分数改进。这也是她认为 pstack 里最重要的一项能力。"
+      },
+      {
+        "heading": "把确定性的部分抽成 CLI / 脚本，只把判断留给模型",
+        "timestamp": "19:39",
+        "url": "https://www.youtube.com/watch?v=MN9dGgmLyso&t=1179s",
+        "text": "她的原则：工作是一条从「纯判断」到「纯机械」的渐变，机械部分（比如按 AST 做 codemod、跑 Playwright 与 CDP 取数据）应固化成 CLI 放进 skill，让判断力只花在真正需要判断的地方。这样做还解决了一个具体浪费：早期每个 agent 都会自己重造一套验证脚本，跑完就丢，下一个 agent 再来一遍。"
+      },
+      {
+        "heading": "领域专长更值钱了：瓶颈从模型变成「把意图说清楚」",
+        "timestamp": "6:47",
+        "url": "https://www.youtube.com/watch?v=MN9dGgmLyso&t=407s",
+        "text": "模型越强，瓶颈越不是 agent，而是你能不能清晰表达目标。她的推论是：一个有深厚领域经验（医生、律师）又稍微懂点技术的人，只要能讲清愿景，就能造出很好的产品；反之，说不清意图的人拿到再强的模型也做不出对的东西。"
+      },
+      {
+        "heading": "环境就是工程师的新工作：让坏代码写不出来",
+        "timestamp": "26:14",
+        "url": "https://www.youtube.com/watch?v=MN9dGgmLyso&t=1574s",
+        "text": "她直言「工程师的新工作就是花时间在环境上」。Dune 像内部版 Next.js：极度严格的 lint、每个 feature 一个目录、通过 registry 自动发现，只有一种正确写法，于是 agent 不需要思考该放哪。反例是最初几版 Grokbot 由 8 个上万行的 god file 组成。她的信条是把每次观察到的错误变成 lint 规则，或让代码库「不可能这么写」。"
+      },
+      {
+        "heading": "内外双循环：Grokbot 收外部信号，Cursor Projects 分派子 agent",
+        "timestamp": "34:52",
+        "url": "https://www.youtube.com/watch?v=MN9dGgmLyso&t=2092s",
+        "text": "内循环是 agent 工程团队朝「你意图的快照」写代码；问题是快照会过期，而新信息在 Slack、X、Linear、邮件里。她的做法是让 Grokbot 的 bot 挂 routine 订阅这些渠道，发现 bug 就转给 Cursor Projects 的 coordinator agent（云端、有自己电脑、只做管理与分派）。这样一批 30 个 issue 可以一起看、找到共同根因，而不是各自重复修一遍。她把这个原则追到 Netflix 的 context, not control。"
+      },
+      {
+        "heading": "采样而非全审，改环境而非改单个 agent",
+        "timestamp": "49:34",
+        "url": "https://www.youtube.com/watch?v=MN9dGgmLyso&t=2974s",
+        "text": "「你不能尝遍厨房端出的每一道菜。」她的做法像工厂质检：每天抽样细读 agent 写的 PR，找低效与坏模式；若只是偶发就不管，若多个 agent 反复犯同一个错，就去改 skill、约束、lint、类型系统，而不是骂那一个 agent。pstack 的 full autopilot 会为每个 PR spawn 一群 verifier agent，像真人一样点开应用做模糊测试、找回归、自己修，直到能落地——她用「早上看 commit history」代替逐条 review。"
+      }
+    ],
+    "quotes": [
+      {
+        "en": "I was the meat proxy between my agent and Chrome DevTools.",
+        "zh": "我是我的 agent 和 Chrome DevTools 之间的人肉代理。",
+        "timestamp": "5:11",
+        "url": "https://www.youtube.com/watch?v=MN9dGgmLyso&t=311s"
+      },
+      {
+        "en": "I think that the single most important skill that should be in your toolkit is verification",
+        "zh": "我认为你工具箱里唯一最重要的技能就是 verification。",
+        "timestamp": "16:21",
+        "url": "https://www.youtube.com/watch?v=MN9dGgmLyso&t=981s"
+      },
+      {
+        "en": "I almost feel like the new job of the engineer is really to to spend time on the environment.",
+        "zh": "我几乎觉得工程师的新工作，真的就是花时间在环境上。",
+        "timestamp": "26:14",
+        "url": "https://www.youtube.com/watch?v=MN9dGgmLyso&t=1574s"
+      },
+      {
+        "en": "you also, you know, for scale, you cannot be tasting every single dish that comes out of your kitchen",
+        "zh": "而且为了规模，你不可能把厨房端出的每一道菜都尝一遍。",
+        "timestamp": "49:42",
+        "url": "https://www.youtube.com/watch?v=MN9dGgmLyso&t=2982s"
+      }
+    ],
+    "topics": [
+      "pstack",
+      "trust-ladder",
+      "verification",
+      "deterministic-cli",
+      "dune-framework",
+      "inner-outer-loop",
+      "cursor-projects",
+      "sampling-review",
+      "hill-climbing",
+      "skills"
+    ]
+  },
+  {
+    "slug": "we-built-grok-bot-here-are-our-14-best-bots-peng-zheng-and-lauren-tan",
+    "title": "我们造了 Grok Bot：14 个最好用的 Bot 实录｜Peng Zheng & Lauren Tan",
+    "titleEn": "We Built Grok Bot. Here Are Our 14 Best Bots | Peng Zheng & Lauren Tan",
+    "format": "深度访谈",
+    "channel": "Peter Yang",
+    "date": "2026-09-27",
+    "duration": "45:04",
+    "speakers": "主持：Peter Yang（Creatoreconomy，X: @PeterYangYT）；嘉宾：Peng Zheng（Grok Bot 设计负责人，X: @pengzheng_）、Lauren Tan（Grok Bot 工程，X: @poteto）",
+    "sourceUrl": "https://www.youtube.com/watch?v=xZ5TEaleUdg",
+    "summary": "Grok Bot 的设计与工程负责人现场拆解 14 个自用 bot：从 chief of staff 代买耗材、bot 拉群互相辩论，到只负责拆任务的 eng lead bot 与自动 merge 的工程流水线——核心是「先观察、再纠偏、最后写成 skill 才能放手」。",
+    "metrics": [
+      {
+        "label": "",
+        "value": "$5 / week",
+        "note": "如果没人感兴趣，每周自动降价 5 美元"
+      },
+      {
+        "label": "",
+        "value": "first 5%",
+        "note": "我的流程变成：我只做最开始的 5%——建好系统、做一个关键帧，然后让它铺满整个流程"
+      },
+      {
+        "label": "",
+        "value": "every 10 minutes",
+        "note": "如果 routine 每 10 分钟跑一次，那是非常多的唤醒（很烧额度）"
+      },
+      {
+        "label": "",
+        "value": "every 30 minutes",
+        "note": "这个 bot 有个 routine 在刷 X，我大概设成每 30 分钟检查一次所有提及"
+      },
+      {
+        "label": "",
+        "value": "four bots",
+        "note": "描述里写着：绝不自己干活，永远委派给那四个 bot"
+      }
+    ],
+    "insights": [
+      {
+        "heading": "按 work / life 分类 bot，chief of staff 当默认路由器",
+        "timestamp": "1:23",
+        "url": "https://www.youtube.com/watch?v=xZ5TEaleUdg&t=83s",
+        "text": "Peng 把自己的 bot 分成工作与生活两类，最常用的是 chief of staff：不知道派给谁就丢给它。它能跨工具连续动作——买 3D 打印耗材时不仅下单，还顺手把颜色与数量写进 Notion 库存表，形成「买完即入库」的闭环。"
+      },
+      {
+        "heading": "一个 prompt 串起多步业务链，缺的那步让 bot 自己去问别的 bot",
+        "timestamp": "2:26",
+        "url": "https://www.youtube.com/watch?v=xZ5TEaleUdg&t=146s",
+        "text": "卖二手 DJI 麦克风这个例子很典型：查官网最新价、比对本地区最低报价与竞争者、按你过去的文案风格写描述、发布、若无人问津每周自动降价 5 美元。当它需要「我过去怎么写文案」时，会自己去问 writer bot，而不是让人再贴一遍上下文——这比单点自动化更接近「把整条流程交出去」。"
+      },
+      {
+        "heading": "把多个 bot 拉进一个群聊，让它们互相辩论",
+        "timestamp": "6:41",
+        "url": "https://www.youtube.com/watch?v=xZ5TEaleUdg&t=401s",
+        "text": "遇到需要多视角的大任务，Peng 会让 PM 生成三个不同角色的 bot、放进同一个群聊，再丢一个想法让它们讨论。@ 某个 bot 就只有它回；不 @ 则各自判断要不要接话。他特别指出这比其他 AI 产品难做的地方：要同时保持每个 bot 上下文的干净，又让它们共享同一个对话。"
+      },
+      {
+        "heading": "bot 是持久角色，chat 是一次性消耗品——把可复用的抽象成 role",
+        "timestamp": "8:01",
+        "url": "https://www.youtube.com/watch?v=xZ5TEaleUdg&t=481s",
+        "text": "他的框架：多数 agent 产品里对话是短暂、可丢弃的，真正在意的只有当下三五个；而 bot 是有名字、有身份、有记忆与工具的角色。把可复用的能力（记忆、偏好、工具）沉淀到 role 上，再为每个项目开独立会话，二者兼顾。他还澄清：同一个 bot 在群聊与私聊里是同一个实体，状态会同步。"
+      },
+      {
+        "heading": "让 bot 来设计 bot：Dr. Eggbot 与它的例行审计",
+        "timestamp": "18:09",
+        "url": "https://www.youtube.com/watch?v=xZ5TEaleUdg&t=1089s",
+        "text": "Lauren 的 Dr. Eggbot 是「造 bot 的 bot」，按她要求的工程严谨度生成新 bot，并定期巡检：翻你所有 bot 与聊天记录，指出某个 bot 反复做错的地方，建议加 skill、换 bot 或改 routine。它还会审已有 routine 是否过密——「每 10 分钟唤醒一次」这种频次会非常烧额度。"
+      },
+      {
+        "heading": "eng lead bot 只拆解、委派、监督，绝不自己动手",
+        "timestamp": "25:39",
+        "url": "https://www.youtube.com/watch?v=xZ5TEaleUdg&t=1539s",
+        "text": "她在 bot 描述里写死：eng lead 的工作是把任务拆小、分派并监督其他 bot，「never do work on your own」。每个工程 bot 也不亲自干重活，而是 spawn 一个 cloud agent（可选模型与推理档位），于是整个结构像一个可伸缩的 agent swarm：chief of staff → eng lead → 工程 bot → cloud agent。"
+      },
+      {
+        "heading": "信任是一级一级换来的：观察 → 纠偏 → 写成 skill → 再上 routine",
+        "timestamp": "39:55",
+        "url": "https://www.youtube.com/watch?v=xZ5TEaleUdg&t=2395s",
+        "text": "她的路径很具体：花时间看 bot 怎么干活并当场纠正；一轮跑顺后把它固化成 skill；当你能只打一句 /expense-report 就一次成功时，才敢把它变成 routine（比如收到含收据的邮件就自动报销）。所以「能不能放手」不是胆量问题，而是你有没有先看它做过、并且能重复。"
+      }
+    ],
+    "quotes": [
+      {
+        "en": "Sometimes I actually don't even look at the PR until after it's landed and then I'm like, \"Oh, okay. Yeah, that looks good.\"",
+        "zh": "有时候我其实根本不看 PR，等它落地之后才看，然后想「哦，行，看着不错」。",
+        "timestamp": "0:17",
+        "url": "https://www.youtube.com/watch?v=xZ5TEaleUdg&t=17s"
+      },
+      {
+        "en": "I think it ultimately comes back to trust, right? Like how much trust are you willing to give your agent or your bot to be able to do a task for you?",
+        "zh": "我觉得归根到底还是信任问题：你到底愿意给 agent 或 bot 多少信任，让它替你做一件事？",
+        "timestamp": "39:41",
+        "url": "https://www.youtube.com/watch?v=xZ5TEaleUdg&t=2381s"
+      },
+      {
+        "en": "Or sometimes like my workflow has become I will do the first 5%.",
+        "zh": "有时候我的流程已经变成：我只做最开始的 5%。",
+        "timestamp": "13:44",
+        "url": "https://www.youtube.com/watch?v=xZ5TEaleUdg&t=824s"
+      },
+      {
+        "en": "we created a lot of technical jargon and concepts that like my mom would never know what is a soldout MD",
+        "zh": "我们造了太多技术黑话和概念，比如我妈永远不会知道什么叫 agents.md。",
+        "timestamp": "37:39",
+        "url": "https://www.youtube.com/watch?v=xZ5TEaleUdg&t=2259s"
+      }
+    ],
+    "topics": [
+      "grok-bot",
+      "personal-agents",
+      "multi-bot-group-chat",
+      "bot-as-role",
+      "delegation",
+      "routines",
+      "trust",
+      "design-workflow"
+    ]
+  },
+  {
+    "slug": "how-a-spacex-ai-engineer-builds-a-team-of-ai-agents",
+    "title": "一位 SpaceX AI 工程师如何搭起一支 Agent 团队",
+    "titleEn": "How a SpaceX AI Engineer Builds a Team of AI Agents",
+    "format": "大会演讲",
+    "channel": "Perfology",
+    "date": "2026-09-26",
+    "duration": "55:04",
+    "speakers": "主持：Colin（转写 4:20 处 Lauren 以该名称邀请提问，据此推断为主持人；info.json 无主持信息）；嘉宾：Lauren Tan（Cursor / SpaceX AI，X: @poteto）",
+    "sourceUrl": "https://www.youtube.com/watch?v=7jeWwLvx0F0",
+    "summary": "同一场演讲的另一版剪辑，开头多了一段更尖锐的立场：AI 该当结对程序员，而不是替你写码、更不是替你思考；随后按「验证 → skill → eval → 上云 → 重构」的顺序讲怎么把一个人变成一支 agent 团队。",
+    "metrics": [
+      {
+        "label": "",
+        "value": "1,000 PRs",
+        "note": "上个月我 ship 了 1,000 个 PR，挺离谱的"
+      },
+      {
+        "label": "",
+        "value": "almost 800 PRs",
+        "note": "这个月才 12 号，我已经接近 800 个 PR 落地"
+      },
+      {
+        "label": "",
+        "value": "20 PRs",
+        "note": "今天醒来有 20 个 PR 已经落地"
+      },
+      {
+        "label": "",
+        "value": "over 600 PRs",
+        "note": "重构 Grokbot 到新架构，我昨天算下来用了 600 多个 PR"
+      },
+      {
+        "label": "",
+        "value": "50–1,000 lines",
+        "note": "PR 大小从 50 行到上千行不等"
+      },
+      {
+        "label": "",
+        "value": "99%",
+        "note": "99% 的情况下 agent 写的注释都在讲无关的历史"
+      },
+      {
+        "label": "",
+        "value": "16 ms",
+        "note": "想要 60fps，每一帧必须在 16 毫秒内完成"
+      },
+      {
+        "label": "",
+        "value": "100 PRs / week",
+        "note": "「我这周要 ship 100 个 PR」却几乎不理解自己在做什么——她批评的正是这种心态"
+      }
+    ],
+    "insights": [
+      {
+        "heading": "定位：AI 是结对者，不是外包思考的工具",
+        "timestamp": "0:00",
+        "url": "https://www.youtube.com/watch?v=7jeWwLvx0F0&t=0s",
+        "text": "开场她就明确反对两种用法：把 AI 当成替代写码的工具，或者更糟——把思考外包出去。她点出行业里的表演性压力：「我得这周 ship 100 个 PR」，却几乎不理解自己在做什么。这为后面所有方法论定下基调：速度必须建立在理解与验证上。"
+      },
+      {
+        "heading": "先算清账：省下的写码时间会被 review 吃掉",
+        "timestamp": "0:48",
+        "url": "https://www.youtube.com/watch?v=7jeWwLvx0F0&t=48s",
+        "text": "她的实测感受是：用 AI 写码确实省时间，但她花在「审 AI 写了什么并纠正」上的时间更多。所以单纯追求生成速度没有意义；要么把验证做扎实，要么别谈提速。她还提到自己试过「先让 AI 写 spec、人审 spec 再实现」的流程。"
+      },
+      {
+        "heading": "verification 是唯一能把「猜」变成「跑真东西」的技能",
+        "timestamp": "5:56",
+        "url": "https://www.youtube.com/watch?v=7jeWwLvx0F0&t=356s",
+        "text": "她给 verification 的定义很具体：agent 能跑代码、抓 CPU trace 与 heap snapshot、开 iOS 模拟器——凡是用户接触应用的方式它都能照做。并提出判据：没有 verification 时，你就是 verifier、就是瓶颈，流程根本没法并行。"
+      },
+      {
+        "heading": "feature map 补上「agent 不知道这 app 长什么样」的空白",
+        "timestamp": "10:25",
+        "url": "https://www.youtube.com/watch?v=7jeWwLvx0F0&t=625s",
+        "text": "她讲了自己在 Cursor agent window 的真实窘境：给了 trace 截图，agent 会自信地说「大概是这个」，然后修错地方。加装控制能力后仍然没用——它不知道 sidebar 在哪。feature map 把每个功能的入口、快捷键、DOM 选择器都写清楚，于是连截图配三个问号的 bug report 都能被处理。pstack 提供 create 与 maintain 两个 skill 自动生成并维护它。"
+      },
+      {
+        "heading": "eval 就是 skill 的单元测试，而且可以「爬坡」",
+        "timestamp": "17:47",
+        "url": "https://www.youtube.com/watch?v=7jeWwLvx0F0&t=1067s",
+        "text": "流程：coordinator 先定 rubric，再 spawn 一批子 agent 在各自目录里跑，目录名要伪装以免 agent 察觉被评测；可以跨模型跑，也可以用 /loop 一直循环到 10/10。她说每次改 skill 都会跑一遍，并且自己就是用同样办法把 verification skill 练出来的。"
+      },
+      {
+        "heading": "先在本地看清，再搬到云端放大",
+        "timestamp": "23:57",
+        "url": "https://www.youtube.com/watch?v=7jeWwLvx0F0&t=1437s",
+        "text": "搭 verification 应从本地开始，因为你能亲眼看到 agent 怎么和应用交互、怎么调那些接口；但真正的回报在 cloud agents——她自己的做法是几乎全押云端，因为一次性投入的环境与 skill 会让整个团队、整个公司受益（Benny 复现 bug 的例子）。她也警告：别在还不信任一个 agent 时就去 spawn 成百上千个云 agent，那只会烧 token。"
+      },
+      {
+        "heading": "绿地项目风险最大也机会最大：一开始就上强约束",
+        "timestamp": "29:34",
+        "url": "https://www.youtube.com/watch?v=7jeWwLvx0F0&t=1774s",
+        "text": "她的判断：brownfield 项目如果本来就有框架、约定、护栏（大厂基础设施本来就是按「最不熟练的工程师」设计的），agent 反而能做得不错；完全 vibe code 出来的绿地项目没有任何护栏，agent 会挑最省事的路，最后长成没人看得懂的代码库。所以要从第一天就用强约束起步——约束越硬，后面越敢放手。"
+      }
+    ],
+    "quotes": [
+      {
+        "en": "personally I think that uh the best use of you of AI is really as like a like a pair like someone you're pair programming with and not someone as not not a not a tool to just replace the act of writing code or worse outsourcing your thinking.",
+        "zh": "我个人认为，AI 最好的用法是当结对伙伴：一个和你一起编程的人，而不是替代「写代码」这件事的工具，更不是把思考外包出去。",
+        "timestamp": "0:00",
+        "url": "https://www.youtube.com/watch?v=7jeWwLvx0F0&t=0s"
+      },
+      {
+        "en": "although when I use AI I save some time you know writing the code I actually find myself spending more time reviewing what the AI did and like correcting it.",
+        "zh": "虽然用 AI 写代码是省了一些时间，但我发现自己花更多时间在审 AI 写了什么并去纠正它。",
+        "timestamp": "0:48",
+        "url": "https://www.youtube.com/watch?v=7jeWwLvx0F0&t=48s"
+      },
+      {
+        "en": "I've gotten to a point where I I don't really look I really don't look at the code anymore.",
+        "zh": "我已经到了……真的基本不再看代码的程度。",
+        "timestamp": "34:26",
+        "url": "https://www.youtube.com/watch?v=7jeWwLvx0F0&t=2066s"
+      },
+      {
+        "en": "the shortest the shortest path is the best path",
+        "zh": "最短的路径就是最好的路径。",
+        "timestamp": "43:29",
+        "url": "https://www.youtube.com/watch?v=7jeWwLvx0F0&t=2609s"
+      }
+    ],
+    "topics": [
+      "grok-bot",
+      "agent-teams",
+      "verification",
+      "feature-map",
+      "evals",
+      "refactoring",
+      "greenfield-vs-brownfield",
+      "skills"
+    ]
+  },
+  {
+    "slug": "how-i-ship-2500-prs-a-month-x-talk",
+    "title": "X 原生演讲：我是如何单月向生产环境交付 2,500 个 PR 的",
+    "titleEn": "How I Ship 2,500 PRs a Month to Production",
+    "format": "X 原生出圈演讲",
+    "channel": "X (@poteto)",
+    "date": "2026-09-21",
+    "duration": "38:02",
+    "speakers": "Lauren Tan (@poteto) · 👁 4.77M · ♥ 22.7K",
+    "sourceUrl": "https://x.com/poteto/status/2102050467505430555",
+    "summary": "原计划在伦敦 Cursor Compile 大会发表的演讲，因参加 Grok @Bot Galaxy 直播未能成行，Lauren 将其免费公开发布在 X 上。该视频成为她 2026 年最具代表性的出圈演讲（超 476 万次浏览、2.2 万点赞），并直接催生了 10 月 3 日与 Matt Pocock 的 65 分钟深度直播问答。",
+    "metrics": [
+      {
+        "label": "单月生产 PR 数",
+        "value": "2,500",
+        "note": "2026 年 9 月 X 原生演讲自述"
+      },
+      {
+        "label": "播放量 / 点赞",
+        "value": "4.77M / 22.7K",
+        "note": "X 原生视频出圈传播数据"
+      }
+    ],
+    "insights": [],
+    "quotes": [],
+    "topics": [
+      "单月 2500 PR",
+      "验证闭环",
+      "Agent 工程化"
+    ]
+  },
+  {
+    "slug": "lauren-tan-xai-grokbot",
+    "title": "Lauren Tan 讲 xAI Grok Bot（带 slides 与现场演示的完整演讲）",
+    "titleEn": "Lauren Tan XAi Grokbot",
+    "format": "实战演讲",
+    "channel": "YouTube (@user-ci7fm6qv5b)",
+    "date": "2026-08-25",
+    "duration": "59:41",
+    "speakers": "主持：Colin（转写 4:20 处 Lauren 说 feel free to jump in if you have questions, Colin，据此推断为主持人；info.json 无主持信息）；嘉宾：Lauren Tan（Cursor，X: @poteto）",
+    "sourceUrl": "https://www.youtube.com/watch?v=Cmoh-yR-usA",
+    "summary": "Lauren Tan 用一份 slides 加现场演示，完整讲清她如何在 5 个月内从「盯着一个 agent」爬到「agent 自己 merge PR」的信任曲线：verification skill、feature map、用 eval 维护 skill，以及用 Dune 架构把坏代码变成写不出来。",
+    "metrics": [
+      {
+        "label": "",
+        "value": "1,000 PRs",
+        "note": "上个月我 ship 了 1000 个 PR，挺离谱的"
+      },
+      {
+        "label": "",
+        "value": "almost 800 PRs",
+        "note": "这个月才到 12 号，我已经接近 800 个 PR 落地了"
+      },
+      {
+        "label": "",
+        "value": "20 PRs",
+        "note": "今天醒来有 20 个 PR 已经落地，我就在 main 上直接审了"
+      },
+      {
+        "label": "",
+        "value": "over 600 PRs",
+        "note": "昨天我算了一下，把 Grokbot 重构成这套新架构花了 600 多个 PR"
+      },
+      {
+        "label": "",
+        "value": "50–1,000 lines",
+        "note": "PR 大小从 50 行到上千行不等，取决于在做什么"
+      },
+      {
+        "label": "",
+        "value": "99%",
+        "note": "99% 的情况下 agent 写的注释都在描述与代码完全无关的历史"
+      },
+      {
+        "label": "",
+        "value": "16 ms",
+        "note": "想要 60fps，每一帧必须在 16 毫秒内画完"
+      }
+    ],
+    "insights": [
+      {
+        "heading": "先承认信任曲线：不信一个 agent，就别想并行一百个",
+        "timestamp": "00:05:20",
+        "url": "https://www.youtube.com/watch?v=Cmoh-yR-usA&t=320s",
+        "text": "她把使用 agent 的历程画成一条曲线：早期完全 in the loop，看每个输出、坐在那里 prompt，因为不信任所以无法并行——你连一个 agent 的输出都不信，怎么敢 spawn 一百个。她现在的状态是 agent 自动 merge PR，早上起来一次审 20 个已经落地的 PR。没有捷径，因为这条曲线本质是你个人对 agent 的信任度。"
+      },
+      {
+        "heading": "verification 是第一技能：让它真的跑起来，而不是看截图猜",
+        "timestamp": "00:07:44",
+        "url": "https://www.youtube.com/watch?v=Cmoh-yR-usA&t=464s",
+        "text": "她认为和 agent 协作时工具箱里最重要的是 verification：agent 能跑代码、抓 CPU trace、抓 heap snapshot、开 iOS 模拟器，凡用户能碰到的方式它都能自己跑一遍。它不保证 agent 写出好代码，但至少能让它写出正确的代码。没有这项技能时，你就是那个 verifier、那个瓶颈。"
+      },
+      {
+        "heading": "给 agent 一张 feature map：教它怎么走到每个功能",
+        "timestamp": "00:13:20",
+        "url": "https://www.youtube.com/watch?v=Cmoh-yR-usA&t=800s",
+        "text": "光有控制能力不够——agent 会打开 dev build 却不知道左边栏在哪、PR tab 怎么点，于是到处乱撞。她的解法是在 verification skill 里附一份 feature map：每个功能从用户视角怎么进、有哪些快捷键、连 CDP 选择器用的 DOM 属性都写上。这样连「一张截图 + 三个问号」这种低质量 bug report 也能被定位。pstack 里同时提供 create 与 maintain 两个 verification skill 来维护它。"
+      },
+      {
+        "heading": "用 eval 维护 skill：把 skill 当代码，给它写单元测试",
+        "timestamp": "00:21:25",
+        "url": "https://www.youtube.com/watch?v=Cmoh-yR-usA&t=1285s",
+        "text": "她的心智模型是「eval 就是 agent 的单元测试」，不需要专门框架。做法是让 coordinator 先出评分 rubric，再 spawn 一批子 agent，为它们建单独目录、且目录名要伪装，因为 agent 能察觉自己在被评测、一旦察觉就会改变行为。每次改 skill 都跑一遍；还能跨模型评测，并用 Cursor 的 /loop 让它一直迭代到 10/10。"
+      },
+      {
+        "heading": "skill 不是想出来的，是从失败里长出来的",
+        "timestamp": "00:23:17",
+        "url": "https://www.youtube.com/watch?v=Cmoh-yR-usA&t=1397s",
+        "text": "她强调要去读 tool calls、读代码、读 agent 的 thinking blocks，看它到底在哪一步偷懒或跑偏——她就是发现 agent 根本没读该读的文件，才确信它在幻觉。每看到一种失败模式就补一条 skill（别猜、去搜代码、多用子 agent）。维护 skill 很难，需要「坐在副驾」的品味，而不能当被动观察者。"
+      },
+      {
+        "heading": "把 verification 搬到云端，收益从个人变成全公司",
+        "timestamp": "00:26:08",
+        "url": "https://www.youtube.com/watch?v=Cmoh-yR-usA&t=1568s",
+        "text": "她建议先在本地搭、因为可观察；但真正的杠杆在 cloud agents：花点时间配好环境后，这些 verification skill 不只让你一个人变强，而是让整个团队、整个公司变强。例子是 bot「Benny」在云上自己的桌面里跑 Cursor，用同一套 skill 复现用户报的 bug，并直接告诉你「这个 bug 在 main 上已经修了，只需要再发一个 build」。"
+      },
+      {
+        "heading": "用架构和 CI 让坏代码写不出来，而不是靠 review 抓",
+        "timestamp": "00:46:48",
+        "url": "https://www.youtube.com/watch?v=Cmoh-yR-usA&t=2808s",
+        "text": "Dune 是她为 Grokbot 建的内部框架（她形容为「给 Electron 应用用的内部 Next.js」）：一个 feature 一个目录、禁用 useEffect、连代码注释都禁（因为 99% 的注释在讲无关历史）、electron main / renderer 之间做 import 依赖图检查。原则是「最短路径就是最佳路径」——agent 爱抄近路，那就把近路修成正路。她还点明层级：CI、lint、编译器是硬约束，rules、skills、bugbot 是软约束，只有软约束，代码库迟早变成垃圾。"
+      }
+    ],
+    "quotes": [
+      {
+        "en": "for me I think the most important skill that you should have in your toolbox when you work with agents is verification.",
+        "zh": "对我来说，和 agent 协作时你工具箱里最重要的技能就是 verification（验证）。",
+        "timestamp": "00:07:44",
+        "url": "https://www.youtube.com/watch?v=Cmoh-yR-usA&t=464s"
+      },
+      {
+        "en": "you don't have a verification skill, you are the verifier, right? You you're the bottleneck.",
+        "zh": "你没有 verification 技能时，你就是那个验证者，对吧？你就是瓶颈。",
+        "timestamp": "00:10:40",
+        "url": "https://www.youtube.com/watch?v=Cmoh-yR-usA&t=640s"
+      },
+      {
+        "en": "the shortest the shortest path is the best path.",
+        "zh": "最短的路径，就是最好的路径。",
+        "timestamp": "00:46:48",
+        "url": "https://www.youtube.com/watch?v=Cmoh-yR-usA&t=2808s"
+      },
+      {
+        "en": "before AI sloth, we had human sloth",
+        "zh": "在 AI 犯懒之前，我们早就有真人犯懒了。",
+        "timestamp": "00:33:48",
+        "url": "https://www.youtube.com/watch?v=Cmoh-yR-usA&t=2028s"
+      }
+    ],
+    "topics": [
+      "grok-bot",
+      "trust-ladder",
+      "verification-skill",
+      "feature-map",
+      "evals",
+      "hill-climbing",
+      "cloud-agents",
+      "dune-framework",
+      "ci-lint",
+      "skills"
+    ]
+  },
+  {
+    "slug": "are-agents-about-to-replace-software-engineering-lauren-tan-and-roshan-s",
+    "title": "Agent 会取代软件工程吗？｜Lauren Tan 与 Roshan Sadanani",
+    "titleEn": "Are Agents About to Replace Software Engineering? | Lauren Tan and Roshan Sadanani",
+    "format": "深度访谈",
+    "channel": "MTS",
+    "date": "2026-08-13",
+    "duration": "28:41",
+    "speakers": "主持：MTS 主播（转写中未出现姓名）；嘉宾：Lauren Tan（Cursor 工程师，X: @poteto）、Roshan Sadanani（Cursor）",
+    "sourceUrl": "https://www.youtube.com/watch?v=A63sedG-p5Q",
+    "summary": "在 Grok Bot 与 Grok 4.6 发布的同一天，Cursor 的 Lauren Tan 与 Roshan Sadanani 用实时演示说明：把 bot 当成有身份、有自己电脑、有 routines 的同事，并把工程规则写进 CI 硬约束，人才能从写码退到审码。",
+    "metrics": [
+      {
+        "label": "",
+        "value": "70.8%",
+        "note": "Cursor Bench 3.2.2 上，Grok 4.6 extra high 得分 70.8%，平均每任务成本 2.81"
+      },
+      {
+        "label": "",
+        "value": "70.5% / 17.32",
+        "note": "作为对照，Fable 5 Max 得分 70.5%，但每任务成本 17.32"
+      },
+      {
+        "label": "",
+        "value": "$20",
+        "note": "假设你每月只有 20 美元预算做所有 AI 任务，单任务成本降下来，你就能做更多任务"
+      }
+    ],
+    "insights": [
+      {
+        "heading": "先给 bot 三件套：身份、自己的电脑、routines",
+        "timestamp": "11:43",
+        "url": "https://www.youtube.com/watch?v=A63sedG-p5Q&t=703s",
+        "text": "Grok Bot 的产品形态直接来自 Lauren 自己的 bot「Benny」：她想让 agent 在自己睡觉时自动修 bug，于是给 bot 设定身份、配一台属于它的电脑（可以登录你所有工具）、再挂上例行任务。演示里营销 bot 直接在自己屏幕上的 Chrome 里登录 LinkedIn 并发出帖子，说明「持久 agent + 独立环境」比在聊天框里等回答更接近可用形态。"
+      },
+      {
+        "heading": "把「反馈 → 修复」做成一整条闭环，人只保留审码",
+        "timestamp": "12:37",
+        "url": "https://www.youtube.com/watch?v=A63sedG-p5Q&t=757s",
+        "text": "她说现在每当有人在 Grokbot 上给反馈，她的 bot 就自动去修，她本人只审 agent 交出来的代码。关键不是让 agent 更强，而是把「信号进来的地方」接到「会动手的 agent」上，去掉人肉搬运这一段。"
+      },
+      {
+        "heading": "用 chief of staff 分发，按 feature 分工的 agent 团队执行",
+        "timestamp": "14:15",
+        "url": "https://www.youtube.com/watch?v=A63sedG-p5Q&t=855s",
+        "text": "她的 coordinator agent 兼任 chief of staff：知道日历、能直接给其他 agent 发消息、检查它们进度；发现 bug 后把任务派给各自负责一个 feature 的 bot 团队。产出不是一句话，而是可直接 review 的 PR、录屏和截图。"
+      },
+      {
+        "heading": "让 bot 能点燃 cloud agent，把「一个人」放大成一条产线",
+        "timestamp": "15:13",
+        "url": "https://www.youtube.com/watch?v=A63sedG-p5Q&t=913s",
+        "text": "一个不显眼但关键的能力：在 Cursor 里配好 cloud agents 之后，Grokbot 的 bot 可以自己 kick off 这些云端 agent。于是 bot 负责发现与分诊，云端 agent 负责长时间跑任务，人第二天只需要面对一堆待审 PR。"
+      },
+      {
+        "heading": "工程师的新工作是维护环境：重构、重写、把规则变成硬约束",
+        "timestamp": "18:21",
+        "url": "https://www.youtube.com/watch?v=A63sedG-p5Q&t=1101s",
+        "text": "她强调要持续投资 refactoring 甚至 rewrite，让「不那么聪明」的 agent 也能在库里好好干活；并把规则和风格指南编码成 lint 规则或直接让 CI 失败的硬约束。这样质量不依赖 agent 每次是否记得，而依赖它绕不过去。"
+      },
+      {
+        "heading": "把自己当主厨：设计厨房、训练团队、保留品控",
+        "timestamp": "20:47",
+        "url": "https://www.youtube.com/watch?v=A63sedG-p5Q&t=1247s",
+        "text": "她把自己比作米其林厨房的 head chef：不再亲自炒每一道菜，而是「雇」并训练一支 bot 团队（通过 skills、通过重构让它们按你的方式写代码），自己负责摆盘与质量关。这样的结构下，团队里每个工程师都能拥有一支自己的 agent 队伍。"
+      },
+      {
+        "heading": "成本效率就是产能：同样预算能跑更多任务",
+        "timestamp": "25:58",
+        "url": "https://www.youtube.com/watch?v=A63sedG-p5Q&t=1558s",
+        "text": "她的判断很直接：如果每月只有 20 美元的 AI 预算，而单任务成本下降，你能做的事就变多——更多 bot、更多代码。所以她看好「同等 token 成本下更聪明」的模型路线，这也是 Grok 4.6 相对 4.5 的卖点。"
+      }
+    ],
+    "quotes": [
+      {
+        "en": "I kind of think of my agents as sort of like uh like a kitchen, a Michelin kitchen",
+        "zh": "我有点把我的 agent 们想成……一间厨房，一间米其林厨房。",
+        "timestamp": "20:47",
+        "url": "https://www.youtube.com/watch?v=A63sedG-p5Q&t=1247s"
+      },
+      {
+        "en": "every time someone gives us feedback on graphbot my bots are automatically going off and fixing them for me and I just like review their code.",
+        "zh": "每次有人给 Grokbot 反馈，我的 bot 就会自动去帮我修，我只用审它们的代码。",
+        "timestamp": "12:45",
+        "url": "https://www.youtube.com/watch?v=A63sedG-p5Q&t=765s"
+      },
+      {
+        "en": "It's actually remarkable how much of Grockbot was built with Grockbot too.",
+        "zh": "其实挺惊人的：Grokbot 有相当大一部分是用 Grokbot 自己造出来的。",
+        "timestamp": "13:04",
+        "url": "https://www.youtube.com/watch?v=A63sedG-p5Q&t=784s"
+      },
+      {
+        "en": "things like encoding your rules and your style guides into actual uh like lint rules or hard constraints that uh you know fail CI",
+        "zh": "比如把你的规则和风格指南编码成真正的 lint 规则或硬约束，让 CI 直接失败。",
+        "timestamp": "18:36",
+        "url": "https://www.youtube.com/watch?v=A63sedG-p5Q&t=1116s"
+      }
+    ],
+    "topics": [
+      "grok-bot",
+      "multi-agent",
+      "agent-teams",
+      "verification",
+      "ci-hard-constraints",
+      "refactoring",
+      "model-cost-efficiency",
+      "cursor"
+    ]
+  }
+]

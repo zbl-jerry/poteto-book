@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="paper"] {
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --surface-2: #f3efe9;
+  --ink: #1c1917;
+  --ink-2: #3b3733;
+  --muted: #5c5750;
+  --subtle: #857e75;
+  --border: #e8e2d9;
+  --border-strong: #d5cdc0;
+  --accent: #b84214;
+  --accent-hover: #9a3412;
+  --accent-soft: #fdf2ec;
+  --code-bg: #f4f0ea;
+  --code-ink: #1c1917;
+  --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.04);
+  --shadow-md: 0 8px 24px rgba(28, 25, 23, 0.06);
+}
+
+[data-theme="sepia"] {
+  --bg: #f4eee1;
+  --surface: #faf6ec;
+  --surface-2: #ebe3d2;
+  --ink: #2b231a;
+  --ink-2: #42362a;
+  --muted: #665848;
+  --subtle: #8c7d6b;
+  --border: #dfd5c2;
+  --border-strong: #cbbda6;
+  --accent: #9f3a12;
+  --accent-hover: #7c2d12;
+  --accent-soft: #efe3d2;
+  --code-bg: #ebe3d2;
+  --code-ink: #2b231a;
+  --shadow-sm: 0 1px 2px rgba(43, 35, 26, 0.05);
+  --shadow-md: 0 8px 24px rgba(43, 35, 26, 0.08);
+}
+
+[data-theme="dark"] {
+  --bg: #131210;
+  --surface: #1b1a17;
+  --surface-2: #24221e;
+  --ink: #ece8e0;
+  --ink-2: #d4cfc5;
+  --muted: #a19b90;
+  --subtle: #787268;
+  --border: #2b2824;
+  --border-strong: #3d3933;
+  --accent: #e57a50;
+  --accent-hover: #f08e68;
+  --accent-soft: #2a1d17;
+  --code-bg: #161513;
+  --code-ink: #ece8e0;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+      "Microsoft YaHei", "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+}
+
+.font-serif-book {
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "Iowan Old Style",
+    "Palatino Linotype", Georgia, serif;
+}
+
+.font-mono-code {
+  font-family: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+}
+
+/* Reading font scale */
+.reading-sm {
+  --reading-size: 15px;
+  --reading-lh: 1.8;
+}
+.reading-md {
+  --reading-size: 16.5px;
+  --reading-lh: 1.85;
+}
+.reading-lg {
+  --reading-size: 18.5px;
+  --reading-lh: 1.9;
+}
+
+.prose-book {
+  font-size: var(--reading-size, 16.5px);
+  line-height: var(--reading-lh, 1.85);
+  color: var(--ink-2);
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--subtle);
+}

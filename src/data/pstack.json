@@ -1,0 +1,503 @@
+{
+  "installBlocks": [
+    {
+      "title": "Cursor（原生支持）",
+      "codeBlocks": [],
+      "paragraphs": [],
+      "copyables": []
+    },
+    {
+      "title": "Claude Code（官方内置适配）",
+      "codeBlocks": [],
+      "paragraphs": [],
+      "copyables": []
+    },
+    {
+      "title": "3 步快速上手",
+      "codeBlocks": [],
+      "paragraphs": [],
+      "copyables": [
+        {
+          "code": "/setup-pstack",
+          "context": "STEP 01 /setup-pstack"
+        },
+        {
+          "code": "/create-verification-skill",
+          "context": "STEP 02 /create-verification-skill"
+        },
+        {
+          "code": "/poteto-mode",
+          "context": "STEP 03 /poteto-mode"
+        }
+      ]
+    },
+    {
+      "title": "8 个高频实战用法（官方原版，复制即用）",
+      "codeBlocks": [
+        "/poteto-mode add a --json flag to this command. text output stays byte-identical. verify both.",
+        "/poteto-mode the csv export drops its last row since yesterday's deploy. failing job id is 4812. repro first, then fix. done means the 60k-row fixture exports every row. show me the row counts before and after.",
+        "/poteto-mode new task. figure out why the cache entry survives logout. don't change any code yet.",
+        "/poteto-mode new task. branch off <base> in a fresh worktree, then port the parser change there.",
+        "/poteto-mode im stepping away. keep going until the migration check reports zero old callers. log your decisions.",
+        "/automate-me",
+        "/poteto-help which skill should i use to review this branch?",
+        "/correct agents keep calling the database client directly instead of going through the repository layer"
+      ],
+      "paragraphs": [],
+      "copyables": [
+        {
+          "code": "/poteto-mode add a --json flag to this command. text output stays byte-identical. verify both.",
+          "context": "首个小功能（Feature） docs/guide/01-setup.md"
+        },
+        {
+          "code": "/poteto-mode the csv export drops its last row since yesterday's deploy. failing job id is 4812. repro first, then fix. done means the 60k-row fixture exports every row. show me the row counts before and after.",
+          "context": "修 Bug（五要素全齐） docs/guide/02-poteto-mode.md"
+        },
+        {
+          "code": "/poteto-mode new task. figure out why the cache entry survives logout. don't change any code yet.",
+          "context": "长对话切只读排查 docs/guide/02-poteto-mode.md"
+        },
+        {
+          "code": "/poteto-mode new task. branch off <base> in a fresh worktree, then port the parser change there.",
+          "context": "本地 Worktree 隔离并行 docs/guide/02-poteto-mode.md"
+        },
+        {
+          "code": "/poteto-mode im stepping away. keep going until the migration check reports zero old callers. log your decisions.",
+          "context": "离开电脑 / 托管推进 docs/guide/02-poteto-mode.md"
+        },
+        {
+          "code": "/automate-me",
+          "context": "定制专属模式 / 固化防错 docs/guide/09-make-it-yours.md"
+        },
+        {
+          "code": "/poteto-help which skill should i use to review this branch?",
+          "context": "拿不准该用哪个技能 docs/guide/README.md"
+        },
+        {
+          "code": "/correct agents keep calling the database client directly instead of going through the repository layer",
+          "context": "同类错犯两次时固化到仓库 docs/guide/09-make-it-yours.md"
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "name": "/poteto-mode",
+      "filePath": "skills/poteto-mode/SKILL.md",
+      "tagline": "任何非平凡任务的默认入口：把 poteto 的工程风格（简洁但详尽、慎用子 agent、去 AI 味的文字、简单的代码、验证过的工作）变成一套可执行的流程。",
+      "description": "读取请求，匹配 22 个 playbook 之一（feature、refactoring、bug-fix、perf-issue、hillclimb、prototype、babysit、shipping、autopilot-full、autopilot-stack、autonomous-run 等），把该 playbook 的步骤原样复制进 todo list，再按步骤路由到其他 skill。内联的不可协商项包括：第一条消息先复述目标与最小改动；写代码先命名数据形状；跨函数边界先 /architect；fan-out 用 /swarm；bakeoff 用 /arena；散文必过 /unslop；PR 描述与提交信息走 /technical-writing；提交前跑 /deslop（来自 cursor-team-kit），review 前跑 /no-comments；测出来的数字必过 /benchmark-checklist；直接 spawn 的子 agent 用 subagent_type: poteto-agent。每个角色的模型由 ~/.cursor/rules/pstack-models.mdc 逐行覆盖。",
+      "usage": "/poteto-mode this pr has a subtle bug where the scroll drifts every 750ms even when idle. repro first, then fix and verify."
+    },
+    {
+      "name": "/poteto-help",
+      "filePath": "skills/poteto-help/SKILL.md",
+      "tagline": "pstack 的导航：判断用户是问「怎么用」还是直接要干活，并把问题映射到具体 skill、playbook 或 guide 页面。",
+      "description": "先从消息与上下文推断需求（安装、开始任务、选技能、修跑歪的 run、个性化），必要时只问一个多选题；检查会改变答案的三种状态（有没有 pstack-models.mdc、项目里有没有 verify-* 技能、有没有形式化验证技能）；回答先给结论，最多给一个示例 prompt，再给出来源文件的公开链接。只在你主动输入时运行，不会替你把活干了。",
+      "usage": "/poteto-help which skill should i use to review this branch?"
+    },
+    {
+      "name": "/in-your-own-words",
+      "filePath": "skills/in-your-own-words/SKILL.md",
+      "tagline": "开工前先让 agent 用自己的话复述它理解的目标与你要解决的问题，用来检验 intent 是否对齐。",
+      "description": "正文只有一句话：用自己的话重述你认为用户的目标是什么、想解决什么问题。带 disable-model-invocation，不会自动注入上下文，只在你显式调用时展开。Lauren 在访谈里说这是她现在最喜欢的技能，因为 agent 默认就能写出不错的代码，瓶颈已经变成它到底有没有听懂。",
+      "usage": "/in-your-own-words"
+    },
+    {
+      "name": "/sharpen",
+      "filePath": "skills/sharpen/SKILL.md",
+      "tagline": "把任务改「深」而不是改「大」，然后重写你的 prompt 再发出去。它交付的是 prompt，不执行任务。",
+      "description": "重写前先回答四件事：这个领域的顶尖专家会做而你没要求的事；他们会从什么原始材料出发（而不是别人已经咀嚼过的二手结论）；他们会用哪些具体方法与工具；除了你和 agent 之外还有什么能证明结果是对的。然后把 prompt 改写成要求这些内容，并要求 agent 用实验能判定的选择先做原型、按观察结果给建议，把实验判定不了的产品与偏好选择留给你。",
+      "usage": "/sharpen"
+    },
+    {
+      "name": "/reframe",
+      "filePath": "skills/reframe/SKILL.md",
+      "tagline": "教你用专家的词说出你在造什么，并从邻域借来同构问题的术语，然后用新词重写你的描述。",
+      "description": "从你自己的文件、代码和描述出发而不是从摘要出发。若描述可能指向多个问题，先列出两三个候选，各给一个命名术语和区分它的信号，再选最可能的那个并说明理由。接着给 8 到 12 个术语，按「会改变你造什么」的程度排序，每个给一句话含义、它对应你描述里的哪部分、一个真实项目或论文的链接、以及它能让你向 agent 要求什么。再找 2 到 3 个用别的名字解决过同类问题的邻域，说明哪些能迁移、类比在哪里断裂、哪些术语会回流。最后点名你没提但该关心的事，并用新词重写描述。每个链接都要打开确认用法，无法确认的引用删掉。",
+      "usage": "/reframe"
+    },
+    {
+      "name": "/correct",
+      "filePath": "skills/correct/SKILL.md",
+      "tagline": "找出 agent 在这个仓库里反复犯的错，并让每一类错误变得不可能再犯。",
+      "description": "假设每个贡献者都是只看得到自己打开过的文件、会抄最近似例子、走最短能编译路径的 agent。先读近期 commit、revert、review 评论、agent 指令文件和解释 workaround 的注释，把错误归类（同类发生两次才算一类）。然后在能生效的最高层级修：一，用架构消灭（状态只有一个归属、每个任务只有一种支持的做法、隐藏内部结构让错误 import 失败、删掉会被抄的旧路）；二，用类型让坏状态写不出来，仍能编译就加 lint 或 CI 检查，且报错要指名该用的文件、类型或函数；三，用测试锁住行为；四，最后才写文档或 agent 规则（只有判断类的事值得写）。最后在 agent 指令文件里维护一张规则与强制手段的对照表；纠正过一次的规则若本来就存在却无人强制，就是重复，应在同一次改动里升到最高层级。回复要逐类给出证据、选了哪一层、以及为什么更高层不可行。",
+      "usage": "/correct agents keep calling the database client directly instead of going through the repository layer"
+    },
+    {
+      "name": "/bro",
+      "filePath": "skills/bro/SKILL.md",
+      "tagline": "用大白话讲清楚：不用术语，像一个人对另一个人说话那样重述上一条回复。",
+      "description": "只重述上一条消息，要求停用术语、说得更简单更简洁、句子连贯。/ketchup 借用的是它的声音而不是它的任务：ketchup 用它那种朴素语气，但做的是汇报变更并列出待你决策的事项。",
+      "usage": "/bro"
+    },
+    {
+      "name": "/ketchup",
+      "filePath": "skills/ketchup/SKILL.md",
+      "tagline": "把「你上次说话之后这个 chat 里发生了什么」讲清楚：大白话加小图，并把所有等你拍板的事列出来，让你只看这条回复就能决定。",
+      "description": "假定用户只记得自己上一条消息。全程只读：不改代码、不起服务、不发任何东西，只用已有事实做图。汇总自己这轮的工作、子 agent 的报告、其他人的消息，并核对每个 PR、CI run、agent 的当前状态。正文控制在 100 词以内（不含图），每个待决事项约 30 词，按决策而不是按故事分配篇幅。说「测试过了」而不是「CI 绿了」，省略 hash、路径、命令、构建号。每个待决事项给出链接、对用户的影响、你推荐哪个及依据、风险；不知道的事实写 unknown，不要编。图最多 6 个框、每框最多 8 个词，状态列表与待办清单不许画成图。",
+      "usage": "/ketchup"
+    },
+    {
+      "name": "/unslop",
+      "filePath": "skills/unslop/SKILL.md",
+      "tagline": "删掉文字里的 AI 味，适用于任何写作，包括 agent 自己的回复。",
+      "description": "按一份带稳定编号的规则清单扫描后重写，保留原意、匹配语气。典型规则：删掉不增加事实的 -ing 收尾句；不写「专家认为」这类模糊归因；禁用 additionally、crucial、delve、enhance、foster、landscape、pivotal、showcase、testament、underscore、vibrant；用 is 或 has 而不是 serves as、boasts；不写「不只是 X，而是 Y」；不强行凑三点；一个东西只用一个名字；不用破折号或括号当连接符；标题用句首大写；不用装饰性 emoji；不用聊天机器人腔；最多一个 hedge；不用 substrate、wedge、harness、paradigm 这类抽象隐喻名词；一句一个意思；主动语态；给数字而不是副词。",
+      "usage": "can we unslop and tighten the new changes?"
+    },
+    {
+      "name": "/no-comments",
+      "filePath": "skills/no-comments/SKILL.md",
+      "tagline": "review 前先剥掉注释：spawn 一个没写过这些代码的 Comment Sicko 来判，修掉被接受的发现，并对声称的约束给出可编码的替代方案。",
+      "description": "范围是调用方给的文件或 diff，默认对 base 分支（main）取 diff 并含工作区。步骤：spawn subagent_type: comment-sicko（推理档位按 poteto-mode 的 Subagents 规则，不复述其规则）；审它的报告与 diff，拒收改业务代码、越界、动到异常保护、把有意保留的代码判成有罪；对薄的 IMPORTANT 或 do not remove 先用 /why 追符号；小问题直接删死路径、去参数、改用真实 API，需要定形状才跑一次 /architect 并停在草图；做最小的根因修复，根因在范围外就只落范围内最小修复并如实报告；对 do not remove、别改措辞、改前问 X 这类约束注释，提供最便宜的类型、运行时、测试或 lint 编码方案，交互式等批准，未获批准就删掉注释并把约束记为未解决。最后报告删除数、恢复的注释、重跑、architect 草图、修复与编码提议。",
+      "usage": "/no-comments"
+    },
+    {
+      "name": "/create-verification-skill",
+      "filePath": "skills/create-verification-skill/SKILL.md",
+      "tagline": "生成一个项目内验证技能，让 agent 能像真实用户那样把 app 跑起来、走一遍功能、留下证据，任何语言、框架、平台。",
+      "description": "先面试仓库而不是面试用户：搞清用户真正接触的界面、app 本地怎么起、agent 能用什么驱动（优先复用已有的 Playwright、Cypress、expect、PTY、curl，其次用浏览器加 CDP、tmux 或 PTY、纯 HTTP）、能采到什么证据、能否并行跑两个实例。然后写 .cursor/skills/verify-<app>/SKILL.md，含 Launch、Doctor、Drive、Evidence、Cleanup、Helpers 六段，全部用本仓库的真实选择器与命令，不留占位符；再建 features/README.md 与每个功能一个文件，四个必备二级标题是 Sub-features、How to get to it (user POV)、Driving it with <harness>、Gotchas。交付前必须自己端到端跑一遍：launch、doctor、驱动一个功能、采证、清理，并确认证据在清理后仍存在，没跑过的生成物只是草稿。最后指向 /maintain-verification-skill 做维护。",
+      "usage": "/create-verification-skill"
+    },
+    {
+      "name": "/create-formal-verification-skill",
+      "filePath": "skills/create-formal-verification-skill/SKILL.md",
+      "tagline": "在「出 bug 代价最大、测试又最触不到」的代码处生成项目内形式化验证技能，用最合适的工具证明一条性质。",
+      "description": "测试只覆盖有人想到的用例，形式化验证覆盖声明范围内的所有用例。先从代码里挑目标：代码做出的、被破坏会伤害用户、而测试很少触达的承诺，挑最强的而不是最容易验证的。让问题决定工具：事件能否以坏顺序发生，用模型检查器（任何语言下 TLA+ 是默认）；代码本身在每个输入下是否成立（内存安全、溢出、数据结构不变量），用能跑在代码上的 verifier；语言没有 verifier 就直说，并用生成输入测真实代码而不是手写模型；需要在任意规模成立才用证明。产出要忠于代码、能失败（必须在被破坏的变体上看到它失败）、发现保持为发现（不许为了通过而弱化性质）、诚实交代边界、不学验证语言也能读懂、一条命令可重跑，并记录覆盖的文件与最后一次对齐的 commit。交付前按生成的技能走一遍，用真实代码里一个破坏性质的临时改动验证它能抓住。",
+      "usage": "/create-formal-verification-skill the job lease and retry logic. a job must never run twice at once."
+    },
+    {
+      "name": "/statechart",
+      "filePath": "skills/statechart/SKILL.md",
+      "tagline": "把 TLA+ 模型或 Lean 4 证明画成 Mermaid 图，用业务方的话讲清系统如何在状态间移动、每条规则在哪被破坏、最短的 bug 路径是什么。",
+      "description": "scripts/statechart 跑 scripts/statechart.ts（Node 22.18 至 22.x、Node 23.6 以上、Bun 1.1.5 以上或 Deno 2.0 以上），第一个位置参数选 TLA+ 或 Lean 4 模式，--out 必须是新目录或空目录。TLA+ 侧：在仓库外的临时目录写 spec 与 config，把业务方认可的每条规则写成 INVARIANT，Next 写成动作的析取，死锁用 no-op 终止动作规避；用 --view 模块提供 state、step、group、colors、title，把状态与箭头标签写成用户看到的事。图超过 500 个状态时只画 bug 路径。Lean 4 侧：对 pin 在 v4.34.1 的 .lean 文件运行，产出 lemmas.mmd（引理依赖图，上限 60 节点）、proof.mmd（证明树，上限 40 块）、report.md 与 facts.json；视图不能隐藏目标定理、sorry、失败步骤、自定义公理或 native 计算节点，退出码 0 表示封闭证明（仅用 propext、Classical.choice、Quot.sound），1 表示审计发现。TLA+ 的每条 bug 路径最后要在真实代码里按动作逐步复现。",
+      "usage": "/statechart what the user sees when they edit a note offline"
+    },
+    {
+      "name": "/figure-it-out",
+      "filePath": "skills/figure-it-out/SKILL.md",
+      "tagline": "当没有任何现成 playbook 适配时，先设计一套可审计的打法：大规模迁移、野心很大的多段改动、或人类离开一段时间后回来审的工作。",
+      "description": "交付物在代码之前就是流程本身：一组按任务规模调节严谨度的阶段，跑假设循环，并留下人类可以事后审计的决策痕迹。Phase A 定框：把 done 写成可证伪的谓词、量化范围、把严谨度定得偏高（单向门和高爆炸半径加更多门禁）。Phase B 设计：拆成可独立落地的单元，最危险的未知先做，脚手架与验证先于功能，先建 harness 并用改动前状态做基线；单向门设计跑 /architect（它会跑 /arena），已定的设计再跑一次 arena 就是过度工程。Phase C 跑循环：每个单元是一次实验，写明假设、做最小改动、在真实产物上量、前进就留、没进展就回滚；判定只有 VERIFIED、NOT VERIFIED、INCONCLUSIVE，inconclusive 不算通过。Phase D 用 /show-me-your-work 记决策痕迹。Phase E 用 Phase A 的谓词复核整体，并把反复出现的纠正编码成门禁、lint 或脚本。",
+      "usage": "/poteto-mode i'm stepping away. migrate every caller from the synchronous store to the new async one, keeping behavior identical. i want to trust it was done right when i'm back."
+    }
+  ],
+  "principles": [
+    {
+      "category": "Core 核心原则",
+      "nameEn": "Laziness Protocol",
+      "nameZh": "懒惰协议",
+      "description": "优先删除代码，并用能解决问题的最小改动，抗拒过度抽象和多余层级。",
+      "prompt": "apply laziness protocol. bias to deletion and the smallest change that solves the problem."
+    },
+    {
+      "category": "Core 核心原则",
+      "nameEn": "Foundational Thinking",
+      "nameZh": "基础数据结构优先",
+      "description": "写逻辑之前先定核心数据结构与数据形态。",
+      "prompt": "apply foundational thinking. name the core data structures before writing logic."
+    },
+    {
+      "category": "Core 核心原则",
+      "nameEn": "Redesign from First Principles",
+      "nameZh": "第一性原理重构",
+      "description": "把新需求当作第一天就存在来整体设计，而不是往旧架构上打补丁。",
+      "prompt": "apply redesign from first principles. integrate this requirement as if it had been there from day one."
+    },
+    {
+      "category": "Core 核心原则",
+      "nameEn": "Attack the Premise",
+      "nameZh": "质疑共同前提",
+      "description": "连续两次修复失败时，写下前两次共享的隐含前提并直接检验它，再做下一次修复。",
+      "prompt": "apply attack the premise. write down the shared assumption behind the failed fixes and test it directly."
+    },
+    {
+      "category": "Core 核心原则",
+      "nameEn": "Subtract Before You Add",
+      "nameZh": "先减后加",
+      "description": "在堆新功能之前先删掉过时适配器、死代码与历史包袱。",
+      "prompt": "use subtract before you add. delete the obsolete adapters first, then design what's left."
+    },
+    {
+      "category": "Core 核心原则",
+      "nameEn": "Minimize Reader Load",
+      "nameZh": "最小化读者心智负担",
+      "description": "合并多余中间层与隐蔽状态，减少阅读代码时需要在脑中维护的上下文。",
+      "prompt": "apply minimize reader load. collapse unnecessary layers and hidden state."
+    },
+    {
+      "category": "Core 核心原则",
+      "nameEn": "Outcome-Oriented Execution",
+      "nameZh": "结果导向收敛",
+      "description": "重写时直接收敛到目标设计，不保留一次性的过渡兼容态。",
+      "prompt": "apply outcome-oriented execution. converge directly on the target design without throwaway compatibility layers."
+    },
+    {
+      "category": "Core 核心原则",
+      "nameEn": "Experience First",
+      "nameZh": "用户体验优先",
+      "description": "把最终用户看到的体验结果置于实现便利性之上。",
+      "prompt": "apply experience first. optimize for the user's result over implementation convenience."
+    },
+    {
+      "category": "Core 核心原则",
+      "nameEn": "Exhaust the Design Space",
+      "nameZh": "穷尽设计空间",
+      "description": "没有先例可循时，做出两到三个竞争原型用证据择优，绝不盲接第一版方案。",
+      "prompt": "apply exhaust the design space. build two or three competing prototypes and pick from evidence."
+    },
+    {
+      "category": "Core 核心原则",
+      "nameEn": "Build the Lever",
+      "nameZh": "打造杠杆工具",
+      "description": "门槛在于任务是否「琐碎」（triviality），而非是否「重复」（repetition）：只要不是两三处显而易见的改动，就先造脚本、codemod 或验证工具，把确定性步骤交给工具，把 Agent 留给判断力。",
+      "prompt": "apply build the lever. turn the repeatable manual steps into a script so a reviewer can rerun it."
+    },
+    {
+      "category": "Architecture 架构原则",
+      "nameEn": "Model the Domain",
+      "nameZh": "领域建模",
+      "description": "把反复出现的业务规则编码进单一结构中，而不是散落在各处 if/else 条件里。",
+      "prompt": "apply model the domain. encode the repeated rules in one structure instead of scattered conditionals."
+    },
+    {
+      "category": "Architecture 架构原则",
+      "nameEn": "Boundary Discipline",
+      "nameZh": "边界纪律",
+      "description": "只在系统边界做校验与解析，内部一律信任强类型。",
+      "prompt": "apply boundary discipline. validate at the boundary and trust internal types."
+    },
+    {
+      "category": "Architecture 架构原则",
+      "nameEn": "Type System Discipline",
+      "nameZh": "类型系统纪律",
+      "description": "通过类型收窄让非法状态在编译期根本无法表示。",
+      "prompt": "apply type system discipline. make illegal states unrepresentable with types."
+    },
+    {
+      "category": "Architecture 架构原则",
+      "nameEn": "Make Operations Idempotent",
+      "nameZh": "操作幂等",
+      "description": "让重试总能收敛到同一个终态，不怕中断和重跑。",
+      "prompt": "apply make operations idempotent. retries must converge on the same end state."
+    },
+    {
+      "category": "Architecture 架构原则",
+      "nameEn": "Migrate Callers Then Delete Legacy APIs",
+      "nameZh": "迁调用方再删旧 API",
+      "description": "在同一波改动里把所有调用方迁完并彻底删除旧 API，不留半截遗留。",
+      "prompt": "apply migrate callers then delete legacy apis. finish the migration and delete the legacy API in one wave."
+    },
+    {
+      "category": "Architecture 架构原则",
+      "nameEn": "Separate Before Serializing Shared State",
+      "nameZh": "先隔离再加锁",
+      "description": "并行任务冲突时，先通过独立 worktree/沙箱消除共享，再考虑加锁协调。",
+      "prompt": "separate before serializing shared state. give each attempt its own worktree, no locks."
+    },
+    {
+      "category": "Verification 验证原则",
+      "nameEn": "Prove It Works",
+      "nameZh": "拿真证据证明能跑",
+      "description": "验证真实产物（真实命令输出、录屏、写入后的存储值），绝不拿「build passed」当完工证明。",
+      "prompt": "apply prove it works. run the real flow and show me the actual output, not the build log."
+    },
+    {
+      "category": "Verification 验证原则",
+      "nameEn": "Fix Root Causes",
+      "nameZh": "修根因不修表象",
+      "description": "改代码前必须先复现问题并追踪到根因。",
+      "prompt": "apply fix root causes. reproduce and trace to the underlying cause before changing any code."
+    },
+    {
+      "category": "Verification 验证原则",
+      "nameEn": "Sequence Work into Verifiable Units",
+      "nameZh": "拆成可验证小单元",
+      "description": "每个小改动单元都以一项明确的验证收尾，通过后再进下一步。",
+      "prompt": "apply sequence work into verifiable units. end each small unit in a check before starting the next."
+    },
+    {
+      "category": "Verification 验证原则",
+      "nameEn": "Test Behavior, Not Implementation",
+      "nameZh": "测行为不测实现",
+      "description": "断言用户可观测的外部行为，让测试在行为破坏时必红、在内部重构时常绿。",
+      "prompt": "apply test behavior, not implementation. assert observable user behavior so refactors don't break tests."
+    },
+    {
+      "category": "Verification 验证原则",
+      "nameEn": "Explain the Number",
+      "nameZh": "解释每个性能数字",
+      "description": "报告任何提速/基准数据前，必须说清瓶颈是什么、排除了哪些测量偏差（配合 /benchmark-checklist）。",
+      "prompt": "apply explain the number. run /benchmark-checklist and state what limits this measurement."
+    },
+    {
+      "category": "Delegation 委派原则",
+      "nameEn": "Guard the Context Window",
+      "nameZh": "守卫上下文窗口",
+      "description": "把大批量代码/文件阅读交给子 Agent，只把精炼结论带回主对话。",
+      "prompt": "apply guard the context window. route bulk reading to subagents and return only distilled findings."
+    },
+    {
+      "category": "Delegation 委派原则",
+      "nameEn": "Never Block on the Human",
+      "nameZh": "可逆操作别等人类确认",
+      "description": "可逆工作不要问「要不要我做 X」，直接推进、展示结果，让人类按结果纠偏。",
+      "prompt": "apply never block on the human. proceed on reversible work and show me the result."
+    },
+    {
+      "category": "Meta 元原则",
+      "nameEn": "Encode Lessons in Structure",
+      "nameZh": "把教训编码进结构",
+      "description": "同一条纠偏说第二遍时，立刻把它变成 Lint 规则、类型约束、运行时检查或脚本，而不是再加一行 Markdown 文本（配合 /correct）。",
+      "prompt": "apply encode lessons in structure. turn this repeated correction into a lint rule, type check, or script."
+    }
+  ],
+  "overnightSections": [
+    {
+      "title": "契约拆解（6 个生效部件）",
+      "desc": "过夜运行的前提不是勇气而是可检查性：一个能通过或失败的完成条件、一个隔离的 worktree 或云端 agent、一份早上可审的决策日志。文档给出一份四件套交接：目标、完成条件、权限、逃生口。 /show-me-your-work 让过夜成果可审：每行记录时间、阶段、决策、理由、证据指针与结果，写在 decisions.tsv（多个 run 共用目录时写 .audit/<task-slug>.tsv），默认留在本地，工作足够重要时提交进 PR。它交回总结前会 spawn 一个不同模型家族的 reviewer 读日志与 transcript，回复以 Attention 段收尾，列出值得你亲自看的地方。只想要快速状态就用 /ketchup。",
+      "items": [
+        "•im going to bed 是会话级覆盖：agent 停止提问并继续推进。",
+        "•done means... 把目标变成每次迭代都能跑的检查。",
+        "•fresh worktree off <base> 避免与其它开着的工作冲突。",
+        "•don't ask me before committing 预先回答它会卡住的权限问题。",
+        "•/loop 是 Cursor 内置的唤醒机制，不是 pstack 技能；autonomous-run playbook 用它按事件或心跳重查完成条件。",
+        "•逃生口让它停在真正的死路上并写清原因，这比八小时的创造性曲解目标好。",
+        "✓你自己手做过一次，或看 agent 做过一次，知道好长什么样。",
+        "✓agent 拿到了你会用的工具与信号：验证技能、profiler、日志。",
+        "✓每个阶段都能证明自己的工作在真实产物上成立，并能在不达标时停线。",
+        "✓你读过几份 transcript，把反复出现的失败变成了工具、技能或检查。"
+      ],
+      "code": "/poteto-mode im going to bed. migrate every caller to the new parser in a fresh worktree off <base>. done means zero old callers, all parser fixtures pass, old api deleted. keep a decision log. don't ask me before committing. /loop until done. if you're truly stuck after a few hours, stop and write up why."
+    },
+    {
+      "title": "",
+      "desc": "",
+      "items": [],
+      "code": "/poteto-mode im going to bed. migrate every caller to the new parser in a fresh worktree off <base>. done means zero old callers, all parser fixtures pass, old api deleted. keep a decision log. don't ask me before committing. /loop until done. if you're truly stuck after a few hours, stop and write up why."
+    },
+    {
+      "title": "契约拆解（6 个生效部件）",
+      "desc": "/show-me-your-work 让过夜成果可审：每行记录时间、阶段、决策、理由、证据指针与结果，写在 decisions.tsv（多个 run 共用目录时写 .audit/<task-slug>.tsv），默认留在本地，工作足够重要时提交进 PR。它交回总结前会 spawn 一个不同模型家族的 reviewer 读日志与 transcript，回复以 Attention 段收尾，列出值得你亲自看的地方。只想要快速状态就用 /ketchup。",
+      "items": [
+        "•im going to bed 是会话级覆盖：agent 停止提问并继续推进。",
+        "•done means... 把目标变成每次迭代都能跑的检查。",
+        "•fresh worktree off <base> 避免与其它开着的工作冲突。",
+        "•don't ask me before committing 预先回答它会卡住的权限问题。",
+        "•/loop 是 Cursor 内置的唤醒机制，不是 pstack 技能；autonomous-run playbook 用它按事件或心跳重查完成条件。",
+        "•逃生口让它停在真正的死路上并写清原因，这比八小时的创造性曲解目标好。",
+        "✓你自己手做过一次，或看 agent 做过一次，知道好长什么样。",
+        "✓agent 拿到了你会用的工具与信号：验证技能、profiler、日志。",
+        "✓每个阶段都能证明自己的工作在真实产物上成立，并能在不达标时停线。",
+        "✓你读过几份 transcript，把反复出现的失败变成了工具、技能或检查。"
+      ],
+      "code": ""
+    }
+  ],
+  "ladderSteps": [
+    {
+      "step": 1,
+      "title": "先写完成条件",
+      "desc": "",
+      "code": ""
+    },
+    {
+      "step": 2,
+      "title": "能编译不算证据",
+      "desc": "",
+      "code": ""
+    },
+    {
+      "step": 3,
+      "title": "审数字",
+      "desc": "",
+      "code": ""
+    },
+    {
+      "step": 4,
+      "title": "生成运行时验证技能",
+      "desc": "",
+      "code": ""
+    },
+    {
+      "step": 5,
+      "title": "让验证技能保持诚实",
+      "desc": "",
+      "code": ""
+    },
+    {
+      "step": 6,
+      "title": "给测试触不到的性质上形式化验证",
+      "desc": "",
+      "code": ""
+    },
+    {
+      "step": 7,
+      "title": "把行为画成状态图",
+      "desc": "",
+      "code": ""
+    },
+    {
+      "step": 8,
+      "title": "开 PR、babysit、再 land",
+      "desc": "",
+      "code": ""
+    }
+  ],
+  "pitfalls": [
+    {
+      "title": "在 Prompt 里手写一串 Skill 执行顺序",
+      "desc": "不要写「先用 /architect 再用 /arena 再用 /interrogate」。Playbook 已经编排好了顺序，手写列表反而常打乱或漏掉关键步骤。只写目标与约束，仅在需要覆盖默认行为时才点名技能。"
+    },
+    {
+      "title": "给一个无法判定真假的完成条件",
+      "desc": "「把它做得更好」或「干一个小时」不能给循环提供验收标准。必须给出能明确通过或失败的命令、测试或产物。"
+    },
+    {
+      "title": "一上来就把自己的故障猜想塞给 Agent",
+      "desc": "你先说出猜想，Agent 就会顺着你指的方向缩小搜索范围。先让它用自己的话复述问题，再分享你的直觉。"
+    },
+    {
+      "title": "盲目接受第一版设计方案",
+      "desc": "单次尝试会把模型第一个想到的形态锁死。要它做出多个竞争原型或跑 /architect，看真实运行证据再选。"
+    },
+    {
+      "title": "对纯纸面抽象计划做对抗式评审",
+      "desc": "没有代码和原型支撑时，评审 Agent 会编造现实中根本不会发生的风险。先用原型消灭开放问题，再审真实产出。"
+    },
+    {
+      "title": "让多个并行 Agent 共用同一个 Worktree",
+      "desc": "它们会互相覆盖文件、抢端口和构建产物。要么用独立云端 Agent，要么明确要求「每次尝试独立 worktree」。"
+    },
+    {
+      "title": "还没建立验真闭环就开自主循环",
+      "desc": "一个无法自检成果的循环，只会更快地生产未经检查的垃圾。必须先把验证技能跑通，再让它循环。"
+    },
+    {
+      "title": "轻信未经复核的性能提升数字",
+      "desc": "热缓存或跳过代码路径都可能制造虚假提速。任何数字发出去前先跑 /benchmark-checklist。"
+    },
+    {
+      "title": "在聊天窗口里反复手工纠正同一个错",
+      "desc": "聊天里的纠偏只对当前会话有效。用 /correct 把防线直接焊进仓库的架构、类型、Lint 或测试里。"
+    },
+    {
+      "title": "拿 /arena 当并行分片工具用",
+      "desc": "/arena 是把同一份设计或代码任务做多份盲评择优；按模块分片并行扫描应该用 /swarm。"
+    },
+    {
+      "title": "全盘照单全收机器人或人类的 Review 意见",
+      "desc": "Review 评论常混杂真 bug 和噪声。只保留能被重新运行复现证实的发现，并记录丢弃了哪些意见及原因。"
+    },
+    {
+      "title": "把 auto 当成真实模型名传给子 Agent",
+      "desc": "在 pstack 配置里 auto 和 inherit-parent 的意思是省略 model 字段、继承主会话模型，而不是某个模型 slug。"
+    },
+    {
+      "title": "看到绿灯 Build 就宣布大功告成",
+      "desc": "编译通过只说明能编译。必须要求真实命令输出、交互录屏、存储回读值或前后对比基准作为证据。"
+    },
+    {
+      "title": "随手手写 SKILL.md 不走评审与验证",
+      "desc": "新增或修改技能应当走专门的技能编写与评估流程，防止把低质量文本塞进上下文窗口污染后续任务。"
+    }
+  ]
+}
