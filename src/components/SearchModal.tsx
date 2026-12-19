@@ -1,5 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Search, X, ArrowRight, FileText, Sparkles, Mic, Terminal, BookOpen, Hash, Stethoscope } from 'lucide-react'
+import {
+  Search,
+  X,
+  ArrowRight,
+  FileText,
+  Sparkles,
+  Mic,
+  Terminal,
+  BookOpen,
+  Hash,
+  Stethoscope,
+  Library,
+  BookMarked,
+} from 'lucide-react'
 import articlesData from '../data/articles.json'
 import promptsData from '../data/prompts.json'
 import interviewsData from '../data/interviews.json'
@@ -7,6 +20,7 @@ import pstackData from '../data/pstack.json'
 import homeData from '../data/home.json'
 import glossaryData from '../data/glossary.json'
 import groveData from '../data/grove.json'
+import { getCategoryDisplayName, useLibraryIndex } from '../lib/library'
 import type {
   ArticleItem,
   GlossaryItem,
@@ -17,10 +31,23 @@ import type {
   PstackData,
 } from '../types'
 
+type SearchScope = 'all' | 'library' | 'prompts' | 'poteto'
+
 interface SearchItem {
   id: string
-  type: 'article' | 'prompt' | 'interview' | 'skill' | 'principle' | 'clinic' | 'grove' | 'glossary'
-  typeLabel: string;
+  scope: 'library' | 'prompts' | 'poteto'
+  type:
+    | 'series'
+    | 'chapter'
+    | 'article'
+    | 'prompt'
+    | 'interview'
+    | 'skill'
+    | 'principle'
+    | 'clinic'
+    | 'grove'
+    | 'glossary'
+  typeLabel: string
   title: string
   subtitle: string
   route: string
@@ -35,14 +62,15 @@ const home = homeData as HomeData
 const glossary = glossaryData as GlossaryItem[]
 const grove = groveData as GroveData
 
-function buildIndex(): SearchItem[] {
+function buildStaticIndex(): SearchItem[] {
   const items: SearchItem[] = []
 
   for (const a of articles) {
     items.push({
       id: `art-${a.slug}`,
+      scope: 'poteto',
       type: 'article',
-      typeLabel: 'X 长文',
+      typeLabel: '土豆书 · X 长文',
       title: a.title,
       subtitle: a.titleEn || a.thesis.slice(0, 80),
       route: `/articles/${a.slug}`,
@@ -53,6 +81,7 @@ function buildIndex(): SearchItem[] {
   for (const p of prompts) {
     items.push({
       id: `prm-${p.slug}`,
+      scope: 'prompts',
       type: 'prompt',
       typeLabel: `提示词 · ${p.category}`,
       title: p.title,
@@ -65,8 +94,9 @@ function buildIndex(): SearchItem[] {
   for (const iv of interviews) {
     items.push({
       id: `iv-${iv.slug}`,
+      scope: 'poteto',
       type: 'interview',
-      typeLabel: `访谈 · ${iv.channel}`,
+      typeLabel: `土豆书 · 访谈`,
       title: iv.title,
       subtitle: iv.summary.slice(0, 90),
       route: `/interviews/${iv.slug}`,
@@ -77,8 +107,9 @@ function buildIndex(): SearchItem[] {
   for (const c of home.clinic) {
     items.push({
       id: `cl-${c.id}`,
+      scope: 'prompts',
       type: 'clinic',
-      typeLabel: `诊所 · ${c.tag}`,
+      typeLabel: `提示词诊所 · ${c.tag}`,
       title: c.symptom,
       subtitle: c.prompt.slice(0, 80),
       route: `/clinic`,
@@ -89,6 +120,7 @@ function buildIndex(): SearchItem[] {
   for (const s of pstack.skills) {
     items.push({
       id: `sk-${s.name}`,
+      scope: 'poteto',
       type: 'skill',
       typeLabel: 'pstack 技能',
       title: s.name,
@@ -101,6 +133,7 @@ function buildIndex(): SearchItem[] {
   for (const pr of pstack.principles) {
     items.push({
       id: `pr-${pr.nameEn}`,
+      scope: 'poteto',
       type: 'principle',
       typeLabel: 'pstack 原则',
       title: `${pr.nameEn} · ${pr.nameZh}`,
@@ -113,6 +146,7 @@ function buildIndex(): SearchItem[] {
   for (const pi of grove.pillars) {
     items.push({
       id: `gr-${pi.id}`,
+      scope: 'poteto',
       type: 'grove',
       typeLabel: '格鲁夫管理课',
       title: pi.title,
@@ -125,6 +159,7 @@ function buildIndex(): SearchItem[] {
   for (const g of glossary) {
     items.push({
       id: `gl-${g.term}`,
+      scope: 'poteto',
       type: 'glossary',
       typeLabel: `词汇 · ${g.domain}`,
       title: `${g.term}（${g.zh}）`,
@@ -137,11 +172,15 @@ function buildIndex(): SearchItem[] {
   return items
 }
 
-const ALL_ITEMS = buildIndex()
+const STATIC_ITEMS = buildStaticIndex()
 
 function TypeIcon({ type }: { type: SearchItem['type'] }) {
   const cls = 'w-4 h-4 shrink-0 text-[var(--accent)]'
   switch (type) {
+    case 'series':
+      return <Library className={cls} />
+    case 'chapter':
+      return <BookMarked className={cls} />
     case 'article':
       return <FileText className={cls} />
     case 'prompt':
@@ -167,20 +206,60 @@ interface SearchModalProps {
 }
 
 export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
+  const { data: libIndex } = useLibraryIndex()
   const [query, setQuery] = useState('')
+  const [scope, setScope] = useState<SearchScope>('all')
   const [activeIdx, setActiveIdx] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
 
+  const allItems = useMemo(() => {
+    const items: SearchItem[] = []
+    if (libIndex) {
+      for (const cat of libIndex.categories) {
+        const catName = getCategoryDisplayName(cat.slug, cat.name)
+        for (const s of cat.series) {
+          items.push({
+            id: `ser-${s.slug}`,
+            scope: 'library',
+            type: 'series',
+            typeLabel: `系列 · ${catName}`,
+            title: s.name,
+            subtitle: `${s.chapterCount} 篇 · ${s.description}`,
+            route: `/library/${s.slug}`,
+            searchText: `${s.name} ${s.description} ${catName} ${s.slug}`.toLowerCase(),
+          })
+          for (const ch of s.chapters) {
+            items.push({
+              id: `ch-${s.slug}-${ch.slug}`,
+              scope: 'library',
+              type: 'chapter',
+              typeLabel: s.name,
+              title: ch.title,
+              subtitle: ch.snippet || `${catName} · ${ch.label}`,
+              route: `/library/${s.slug}/${ch.slug}`,
+              searchText: `${ch.title} ${ch.snippet || ''} ${s.name} ${catName} ${ch.label}`.toLowerCase(),
+            })
+          }
+        }
+      }
+    }
+    return [...items, ...STATIC_ITEMS]
+  }, [libIndex])
+
   const results = useMemo(() => {
+    const pool = scope === 'all' ? allItems : allItems.filter((i) => i.scope === scope)
     const q = query.trim().toLowerCase()
-    if (!q) return ALL_ITEMS.slice(0, 10)
+    if (!q) return pool.slice(0, 12)
     const tokens = q.split(/\s+/).filter(Boolean)
-    return ALL_ITEMS.filter((item) => tokens.every((t) => item.searchText.includes(t))).slice(0, 18)
-  }, [query])
+    return pool
+      .filter((item) => tokens.every((t) => item.searchText.includes(t)))
+      .slice(0, 24)
+  }, [allItems, query, scope])
 
   useEffect(() => {
     if (open) {
       setQuery('')
+      setScope('all')
       setActiveIdx(0)
       setTimeout(() => inputRef.current?.focus(), 20)
     }
@@ -188,7 +267,7 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
 
   useEffect(() => {
     setActiveIdx(0)
-  }, [query])
+  }, [query, scope])
 
   useEffect(() => {
     if (!open) return
@@ -216,11 +295,11 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4 bg-black/45 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-[10vh] px-4 bg-black/45 backdrop-blur-[2px]"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)] shadow-2xl overflow-hidden"
+        className="w-full max-w-2xl rounded-2xl bg-[var(--surface)] border border-[var(--border-strong)] shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--border)]">
@@ -229,7 +308,7 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={`搜索全书：长文、${prompts.length} 条提示词、访谈、pstack 技能、格鲁夫管理课、术语…`}
+            placeholder="搜索全站：Claude Code / Codex / Rust / TypeScript / 提示词 / pstack / 大厂博客…"
             className="flex-1 bg-transparent text-sm text-[var(--ink)] placeholder:text-[var(--subtle)] outline-none"
           />
           <button
@@ -242,7 +321,32 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
           </button>
         </div>
 
-        <div className="max-h-[58vh] overflow-y-auto divide-y divide-[var(--border)]/60">
+        {/* Scope Filter Pills */}
+        <div className="px-4 py-2 border-b border-[var(--border)]/70 bg-[var(--surface-2)]/40 flex items-center gap-1.5 text-xs">
+          {(
+            [
+              ['all', '全部'],
+              ['library', '教程与源码'],
+              ['prompts', '提示词与诊所'],
+              ['poteto', '土豆书专题'],
+            ] as const
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setScope(key)}
+              className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                scope === key
+                  ? 'bg-[var(--ink)] text-[var(--bg)] font-medium'
+                  : 'text-[var(--muted)] hover:text-[var(--ink)]'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <div className="max-h-[56vh] overflow-y-auto divide-y divide-[var(--border)]/60">
           {results.length === 0 ? (
             <div className="py-12 text-center text-sm text-[var(--subtle)]">
               未找到与「{query}」相关的内容
@@ -266,7 +370,7 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-0.5">
-                    <span className="text-[11px] font-mono-code text-[var(--accent)]">
+                    <span className="text-[11px] font-mono-code text-[var(--accent)] truncate">
                       {item.typeLabel}
                     </span>
                   </div>
@@ -283,7 +387,7 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
 
         <div className="px-4 py-2.5 bg-[var(--surface-2)]/60 border-t border-[var(--border)] flex items-center justify-between text-[11px] font-mono-code text-[var(--subtle)]">
           <span>↑↓ 选择 · Enter 跳转 · Esc 关闭</span>
-          <span>共索引 {ALL_ITEMS.length} 条目</span>
+          <span>共索引 {allItems.length} 条知识节点</span>
         </div>
       </div>
     </div>

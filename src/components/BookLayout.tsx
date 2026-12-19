@@ -19,6 +19,9 @@ import {
   ExternalLink,
   Menu,
   X,
+  Library,
+  ChevronDown,
+  ChevronRight,
 } from 'lucide-react'
 
 import articlesData from '../data/articles.json'
@@ -26,6 +29,7 @@ import promptsData from '../data/prompts.json'
 import interviewsData from '../data/interviews.json'
 import glossaryData from '../data/glossary.json'
 import homeData from '../data/home.json'
+import { getCategoryDisplayName, useLibraryIndex } from '../lib/library'
 
 export type ThemeMode = 'paper' | 'sepia' | 'dark'
 export type FontScale = 'sm' | 'md' | 'lg'
@@ -38,36 +42,15 @@ interface NavItem {
   matchPrefix?: boolean
 }
 
-const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
-  {
-    title: '序言与心智模型',
-    items: [
-      { path: '/', label: '卷首 · 核心心智模型', icon: Compass },
-      { path: '/clinic', label: '提示词诊所 · 按症施方', badge: String(homeData.clinic.length), icon: Stethoscope },
-    ],
-  },
-  {
-    title: '核心正文',
-    items: [
-      { path: '/articles', label: '第一卷 · X 原创长文', badge: String(articlesData.length), icon: FileText, matchPrefix: true },
-      { path: '/prompts', label: '第二卷 · 提示词全集', badge: String(promptsData.length), icon: Sparkles, matchPrefix: true },
-      { path: '/interviews', label: '第三卷 · 访谈与演讲', badge: String(interviewsData.length), icon: Mic, matchPrefix: true },
-    ],
-  },
-  {
-    title: '工程体系与管理',
-    items: [
-      { path: '/pstack', label: '第四卷 · pstack 体系', icon: Terminal },
-      { path: '/grove', label: '第五卷 · 格鲁夫管理课', icon: Layers },
-    ],
-  },
-  {
-    title: '附录与溯源',
-    items: [
-      { path: '/glossary', label: '附录 A · 提词词汇表', badge: String(glossaryData.length), icon: BookMarked },
-      { path: '/sources', label: '附录 B · 硬数字与信源', icon: Database },
-    ],
-  },
+const POTETO_ITEMS: NavItem[] = [
+  { path: '/clinic', label: '提示词诊所 · 按症施方', badge: String(homeData.clinic.length), icon: Stethoscope },
+  { path: '/articles', label: 'X 原创长文精读', badge: String(articlesData.length), icon: FileText, matchPrefix: true },
+  { path: '/prompts', label: '提示词与教学帖全集', badge: String(promptsData.length), icon: Sparkles, matchPrefix: true },
+  { path: '/interviews', label: '深度访谈与演讲', badge: String(interviewsData.length), icon: Mic, matchPrefix: true },
+  { path: '/pstack', label: 'pstack 工程体系', icon: Terminal },
+  { path: '/grove', label: '格鲁夫管理课 × Agent', icon: Layers },
+  { path: '/glossary', label: '提词词汇表', badge: String(glossaryData.length), icon: BookMarked },
+  { path: '/sources', label: '硬数字与一手信源', icon: Database },
 ]
 
 interface BookLayoutProps {
@@ -91,9 +74,31 @@ export function BookLayout({
   onChangeFontScale,
   children,
 }: BookLayoutProps) {
+  const { data: libIndex } = useLibraryIndex()
   const [sidebarOpen, setSidebarOpen] = useState(true)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [progress, setProgress] = useState(0)
+
+  const [potetoOpen, setPotetoOpen] = useState(true)
+  const [openCats, setOpenCats] = useState<Record<string, boolean>>({
+    pm: true,
+    'deep-dive': true,
+    engineering: false,
+    frontier: false,
+    'usage-notes': false,
+  })
+
+  // Auto-expand the active library category when navigating into a series
+  useEffect(() => {
+    if (!libIndex || !path.startsWith('/library/')) return
+    const seg = path.slice('/library/'.length).split('/')[0]
+    for (const cat of libIndex.categories) {
+      if (cat.series.some((s) => s.slug === seg)) {
+        setOpenCats((prev) => (prev[cat.slug] ? prev : { ...prev, [cat.slug]: true }))
+        break
+      }
+    }
+  }, [libIndex, path])
 
   useEffect(() => {
     const updateProgress = () => {
@@ -121,24 +126,29 @@ export function BookLayout({
     setMobileOpen(false)
   }
 
+  const toggleCat = (slug: string) => {
+    setOpenCats((prev) => ({ ...prev, [slug]: !prev[slug] }))
+  }
+
   const SidebarContent = (
     <div className="flex flex-col h-full">
-      {/* Book Title / Colophon Header */}
-      <div className="px-5 pt-6 pb-4 border-b border-[var(--border)]">
+      {/* Header */}
+      <div className="px-4 pt-5 pb-4 border-b border-[var(--border)]">
         <button
           type="button"
           onClick={() => handleNav('/')}
           className="flex items-center gap-3 text-left group cursor-pointer w-full"
         >
-          <div className="w-9 h-9 rounded-lg bg-[var(--ink)] text-[var(--bg)] flex items-center justify-center font-serif-book text-lg font-bold shrink-0 shadow-sm">
+          <div className="w-9 h-9 rounded-lg bg-[var(--ink)] text-[var(--bg)] flex items-center justify-center font-serif-book text-lg font-bold shrink-0 shadow-sm relative">
             P
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] absolute bottom-1.5 right-1.5" />
           </div>
           <div className="min-w-0">
             <div className="font-serif-book text-base font-bold tracking-tight text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
               poteto-book
             </div>
             <div className="text-[11px] font-mono-code text-[var(--subtle)] truncate">
-              Lauren Tan · Agent 工程手记
+              AI Agent 研发工程知识库
             </div>
           </div>
         </button>
@@ -150,27 +160,145 @@ export function BookLayout({
             setMobileOpen(false)
             onOpenSearch()
           }}
-          className="mt-4 w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[var(--surface-2)]/80 hover:bg-[var(--surface-2)] border border-[var(--border)] text-xs text-[var(--muted)] transition-colors cursor-pointer"
+          className="mt-3.5 w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[var(--surface-2)]/80 hover:bg-[var(--surface-2)] border border-[var(--border)] text-xs text-[var(--muted)] transition-colors cursor-pointer"
         >
-          <span className="flex items-center gap-2">
-            <Search className="w-3.5 h-3.5 text-[var(--subtle)]" />
-            <span>搜索全书内容…</span>
+          <span className="flex items-center gap-2 truncate">
+            <Search className="w-3.5 h-3.5 text-[var(--subtle)] shrink-0" />
+            <span className="truncate">搜索教程、源码与提示词…</span>
           </span>
-          <kbd className="font-mono-code text-[10px] px-1.5 py-0.5 rounded bg-[var(--surface)] border border-[var(--border)] text-[var(--subtle)]">
+          <kbd className="font-mono-code text-[10px] px-1.5 py-0.5 rounded bg-[var(--surface)] border border-[var(--border)] text-[var(--subtle)] shrink-0">
             ⌘K
           </kbd>
         </button>
       </div>
 
-      {/* Chapter Navigation */}
-      <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
-        {NAV_GROUPS.map((group) => (
-          <div key={group.title}>
-            <div className="px-2.5 mb-1.5 text-[11px] font-mono-code uppercase tracking-wider text-[var(--subtle)]">
-              {group.title}
-            </div>
+      {/* Navigation */}
+      <nav className="flex-1 overflow-y-auto px-3 py-3.5 space-y-4">
+        {/* Top-level shortcuts */}
+        <ul className="space-y-0.5">
+          <li>
+            <button
+              type="button"
+              onClick={() => handleNav('/')}
+              className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-[13.5px] transition-colors cursor-pointer text-left ${
+                path === '/'
+                  ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-semibold'
+                  : 'text-[var(--ink-2)] hover:bg-[var(--surface-2)]/70 hover:text-[var(--ink)]'
+              }`}
+            >
+              <span className="flex items-center gap-2.5 min-w-0">
+                <Compass className={`w-4 h-4 shrink-0 ${path === '/' ? 'text-[var(--accent)]' : 'text-[var(--subtle)]'}`} />
+                <span className="truncate">全景首页 · 学习路线</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              onClick={() => handleNav('/library')}
+              className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-[13.5px] transition-colors cursor-pointer text-left ${
+                path === '/library'
+                  ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-semibold'
+                  : 'text-[var(--ink-2)] hover:bg-[var(--surface-2)]/70 hover:text-[var(--ink)]'
+              }`}
+            >
+              <span className="flex items-center gap-2.5 min-w-0">
+                <Library className={`w-4 h-4 shrink-0 ${path === '/library' ? 'text-[var(--accent)]' : 'text-[var(--subtle)]'}`} />
+                <span className="truncate">工程教程库总览</span>
+              </span>
+              {libIndex && (
+                <span className="text-[11px] font-mono-code px-1.5 py-0.5 rounded-md bg-[var(--surface-2)] text-[var(--subtle)] shrink-0">
+                  {libIndex.totalChapters}
+                </span>
+              )}
+            </button>
+          </li>
+        </ul>
+
+        {/* Section 1: Engineering Tutorials & Deep-Dives */}
+        <div className="pt-2 border-t border-[var(--border)]/70">
+          <div className="px-2.5 mb-2 flex items-center justify-between text-[11px] font-mono-code uppercase tracking-wider text-[var(--subtle)]">
+            <span>系统教程与源码拆解</span>
+            {libIndex && <span>{libIndex.totalSeries} 系列</span>}
+          </div>
+
+          <div className="space-y-1">
+            {(libIndex?.categories || []).map((cat) => {
+              const expanded = !!openCats[cat.slug]
+              return (
+                <div key={cat.slug}>
+                  <button
+                    type="button"
+                    onClick={() => toggleCat(cat.slug)}
+                    className="w-full flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)]/60 transition-colors cursor-pointer"
+                  >
+                    <span className="flex items-center gap-2 min-w-0">
+                      <span
+                        className="w-2 h-2 rounded-full shrink-0"
+                        style={{ backgroundColor: cat.dot }}
+                      />
+                      <span className="truncate">{getCategoryDisplayName(cat.slug, cat.name)}</span>
+                    </span>
+                    <span className="flex items-center gap-1 shrink-0 text-[var(--subtle)]">
+                      <span className="text-[10px] font-mono-code">{cat.series.length}</span>
+                      {expanded ? (
+                        <ChevronDown className="w-3.5 h-3.5" />
+                      ) : (
+                        <ChevronRight className="w-3.5 h-3.5" />
+                      )}
+                    </span>
+                  </button>
+
+                  {expanded && (
+                    <ul className="mt-0.5 ml-3 pl-2.5 border-l border-[var(--border)] space-y-0.5">
+                      {cat.series.map((s) => {
+                        const active =
+                          path === `/library/${s.slug}` || path.startsWith(`/library/${s.slug}/`)
+                        return (
+                          <li key={s.slug}>
+                            <button
+                              type="button"
+                              onClick={() => handleNav(`/library/${s.slug}`)}
+                              className={`w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-md text-[12.5px] transition-colors cursor-pointer text-left ${
+                                active
+                                  ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-semibold'
+                                  : 'text-[var(--ink-2)] hover:bg-[var(--surface-2)]/70 hover:text-[var(--ink)]'
+                              }`}
+                            >
+                              <span className="truncate">{s.name}</span>
+                              <span className="text-[10px] font-mono-code text-[var(--subtle)] shrink-0">
+                                {s.chapterCount}
+                              </span>
+                            </button>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* Section 2: Poteto Book (@poteto) */}
+        <div className="pt-2 border-t border-[var(--border)]/70">
+          <button
+            type="button"
+            onClick={() => setPotetoOpen((v) => !v)}
+            className="w-full px-2.5 mb-1.5 flex items-center justify-between text-[11px] font-mono-code uppercase tracking-wider text-[var(--subtle)] hover:text-[var(--ink)] cursor-pointer"
+          >
+            <span>土豆书 · @poteto 手记</span>
+            {potetoOpen ? (
+              <ChevronDown className="w-3.5 h-3.5" />
+            ) : (
+              <ChevronRight className="w-3.5 h-3.5" />
+            )}
+          </button>
+
+          {potetoOpen && (
             <ul className="space-y-0.5">
-              {group.items.map((item) => {
+              {POTETO_ITEMS.map((item) => {
                 const Icon = item.icon
                 const active = isActive(item)
                 return (
@@ -178,15 +306,15 @@ export function BookLayout({
                     <button
                       type="button"
                       onClick={() => handleNav(item.path)}
-                      className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-[13.5px] transition-colors cursor-pointer text-left ${
+                      className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[13px] transition-colors cursor-pointer text-left ${
                         active
                           ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-semibold'
                           : 'text-[var(--ink-2)] hover:bg-[var(--surface-2)]/70 hover:text-[var(--ink)]'
                       }`}
                     >
-                      <span className="flex items-center gap-2.5 min-w-0">
+                      <span className="flex items-center gap-2 min-w-0">
                         <Icon
-                          className={`w-4 h-4 shrink-0 ${
+                          className={`w-3.5 h-3.5 shrink-0 ${
                             active ? 'text-[var(--accent)]' : 'text-[var(--subtle)]'
                           }`}
                         />
@@ -194,7 +322,7 @@ export function BookLayout({
                       </span>
                       {item.badge && (
                         <span
-                          className={`text-[11px] font-mono-code px-1.5 py-0.5 rounded-md shrink-0 ${
+                          className={`text-[10px] font-mono-code px-1.5 py-0.5 rounded-md shrink-0 ${
                             active
                               ? 'bg-[var(--accent)]/15 text-[var(--accent)]'
                               : 'text-[var(--subtle)] bg-[var(--surface-2)]'
@@ -208,12 +336,12 @@ export function BookLayout({
                 )
               })}
             </ul>
-          </div>
-        ))}
+          )}
+        </div>
       </nav>
 
       {/* Footer Attribution */}
-      <div className="px-5 py-3.5 border-t border-[var(--border)] text-[11px] text-[var(--subtle)] flex items-center justify-between gap-2">
+      <div className="px-4 py-3 border-t border-[var(--border)] text-[11px] text-[var(--subtle)] flex items-center justify-between gap-2">
         <a
           href="https://x.com/poteto"
           target="_blank"
@@ -273,7 +401,7 @@ export function BookLayout({
           onClick={() => setMobileOpen(false)}
         >
           <div
-            className="w-[280px] max-w-[85vw] h-full bg-[var(--surface)] border-r border-[var(--border)] relative"
+            className="w-[286px] max-w-[85vw] h-full bg-[var(--surface)] border-r border-[var(--border)] relative"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -291,7 +419,7 @@ export function BookLayout({
 
       {/* Main Reading Area */}
       <div className="flex-1 min-w-0 flex flex-col">
-        {/* Clean, Unobtrusive Top Reading Toolbar */}
+        {/* Clean Top Toolbar */}
         <header className="sticky top-0 z-30 h-13 border-b border-[var(--border)]/80 bg-[var(--bg)]/90 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">
             <button
@@ -307,7 +435,7 @@ export function BookLayout({
               type="button"
               onClick={() => setSidebarOpen((v) => !v)}
               className="hidden lg:inline-flex items-center gap-1.5 px-2 py-1.5 rounded-md text-xs text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer"
-              title={sidebarOpen ? '收起目录进入专注阅读' : '展开目录'}
+              title={sidebarOpen ? '收起导航进入专注阅读' : '展开导航'}
             >
               {sidebarOpen ? (
                 <>
@@ -317,7 +445,7 @@ export function BookLayout({
               ) : (
                 <>
                   <PanelLeftOpen className="w-4 h-4" />
-                  <span>展开目录</span>
+                  <span>展开导航</span>
                 </>
               )}
             </button>
@@ -332,9 +460,46 @@ export function BookLayout({
                 <span>poteto-book</span>
               </button>
             )}
+
+            {/* Quick Mode Pills on Topbar */}
+            <div className="hidden sm:flex items-center gap-1 ml-2 pl-2 border-l border-[var(--border)] text-xs">
+              <button
+                type="button"
+                onClick={() => handleNav('/library')}
+                className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                  path.startsWith('/library')
+                    ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-medium'
+                    : 'text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)]'
+                }`}
+              >
+                教程与源码库
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNav('/prompts')}
+                className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                  path.startsWith('/prompts') || path === '/clinic'
+                    ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-medium'
+                    : 'text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)]'
+                }`}
+              >
+                提示词实战
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNav('/pstack')}
+                className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                  path === '/pstack'
+                    ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-medium'
+                    : 'text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)]'
+                }`}
+              >
+                pstack
+              </button>
+            </div>
           </div>
 
-          {/* Right Controls: Search + Font Size + Theme */}
+          {/* Right Controls: Search + Font Size + Theme + GitHub */}
           <div className="flex items-center gap-1.5 sm:gap-2">
             <button
               type="button"
@@ -410,6 +575,7 @@ export function BookLayout({
                 <Moon className="w-3.5 h-3.5" />
               </button>
             </div>
+
             {/* GitHub Repo Link */}
             <a
               href="https://github.com/zbl-jerry/poteto-book"
@@ -429,11 +595,11 @@ export function BookLayout({
         {/* Page Content */}
         <main className="flex-1 w-full">{children}</main>
 
-        {/* Subtle Book Colophon Footer */}
-        <footer className="mt-16 border-t border-[var(--border)] py-8 px-6 text-center text-xs text-[var(--subtle)]">
-          <div className="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+        {/* Colophon Footer */}
+        <footer className="mt-12 border-t border-[var(--border)] py-7 px-6 text-center text-xs text-[var(--subtle)]">
+          <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
             <span className="font-serif-book">
-              poteto-book · 持续追踪{' '}
+              poteto-book · 整合{' '}
               <a
                 href="https://x.com/poteto"
                 target="_blank"
@@ -442,7 +608,7 @@ export function BookLayout({
               >
                 Lauren Tan (@poteto)
               </a>{' '}
-              在 X 与公开演讲中的 Agent 工程实践
+              工程手记与精选 AI Agent 研发教程库
             </span>
             <span className="inline-flex flex-wrap items-center justify-center gap-3 font-mono-code text-[11px]">
               <a
@@ -451,7 +617,7 @@ export function BookLayout({
                 rel="noopener noreferrer"
                 className="text-[var(--ink-2)] hover:text-[var(--accent)] underline underline-offset-2"
               >
-                pstack 技能仓库
+                pstack
               </a>
               <span>·</span>
               <a
@@ -460,10 +626,10 @@ export function BookLayout({
                 rel="noopener noreferrer"
                 className="text-[var(--ink-2)] hover:text-[var(--accent)] underline underline-offset-2"
               >
-                poteto-book 仓库
+                poteto-book
               </a>
               <span>·</span>
-              <span>按 ⌘K 检索全书</span>
+              <span>按 ⌘K 检索全站</span>
             </span>
           </div>
         </footer>
