@@ -1,0 +1,19 @@
+{
+  "name": "poteto-book · Agent 工程手记",
+  "short_name": "poteto-book",
+  "icons": [
+    {
+      "src": "./favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#FAF8F5",
+  "background_color": "#FAF8F5",
+  "display": "standalone"
+}
