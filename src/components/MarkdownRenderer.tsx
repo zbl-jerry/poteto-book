@@ -30,6 +30,7 @@ import {
   ExternalLink,
 } from 'lucide-react'
 import type { ThemeMode } from './BookLayout'
+import { CopyButton } from './CopyButton'
 
 hljs.registerLanguage('ts', typescript)
 hljs.registerLanguage('typescript', typescript)
@@ -354,6 +355,20 @@ export function MarkdownRenderer({ content, theme, onNavigate }: MarkdownRendere
         )
       }
       const lang = (match?.[1] || '').toLowerCase()
+      if (lang === 'prompt') {
+        return (
+          <div className="my-5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3.5 sm:px-5">
+            <div className="mb-2.5 flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent)]">
+                <Sparkles className="h-3.5 w-3.5" />
+                提示词
+              </span>
+              <CopyButton text={raw} label="复制提示词" />
+            </div>
+            <div className="whitespace-pre-wrap text-[0.95em]">{raw}</div>
+          </div>
+        )
+      }
       if (lang === 'mermaid') {
         return <MermaidBlock code={raw} theme={theme} />
       }

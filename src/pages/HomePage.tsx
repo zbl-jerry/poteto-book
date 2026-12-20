@@ -35,11 +35,12 @@ const LEARNING_TRACKS = [
   {
     tag: 'Track 01 · 日常提效',
     title: 'AI 编程上手与提示词实战',
-    desc: '先用提示词诊所解决“AI 写代码敷衍/假成功”，再通读 Agent 基础知识与 46 条生产级提示词。',
+    desc: '从 xQc 的游戏试玩学写提示词，再用诊所和实战案例练习排查 AI 编程问题。',
     icon: Sparkles,
     links: [
+      { label: 'xQc 的咆哮式编程课', to: '/library/xqc' },
       { label: '提示词诊所 (8 处方)', to: '/clinic' },
-      { label: 'Agent 基础知识 (32 篇)', to: '/library/agent-basics' },
+      { label: 'Agent 基础知识', to: '/library/agent-basics' },
       { label: `提示词全集 (${promptsData.length} 条)`, to: '/prompts' },
     ],
   },
@@ -176,11 +177,11 @@ export function HomePage({
         <p className="prose-book max-w-3xl text-[var(--muted)]">
           面向研发工程师的一站式 AI Agent 实战指南：融合{' '}
           <strong className="text-[var(--ink)] font-semibold">Lauren Tan (@poteto)</strong>{' '}
-          一线工程手记（{promptsData.length} 条生产提示词、{articlesData.length} 篇长文、pstack 体系），以及完整收录的{' '}
+          一线工程手记（{promptsData.length} 条生产提示词、{articlesData.length} 篇长文、pstack 体系），以及{' '}
           <strong className="text-[var(--ink)] font-semibold">
-            {libIndex ? `${libIndex.totalSeries} 大系统系列 · ${libIndex.totalChapters} 篇` : '16 大系统系列 · 304 篇'}
+            {libIndex ? `${libIndex.totalSeries} 个系列 · ${libIndex.totalChapters} 篇` : '多篇'}
           </strong>{' '}
-          国外大厂技术博客、Anthropic 工程师专栏、五大 Agent Harness 源码拆解与 Rust/TS 深度教程。
+          教程与专栏，涵盖 xQc 的游戏开发实践、五大 Agent Harness 源码拆解与 Rust/TS 深度教程。
         </p>
 
         {/* Hero Action & Search Bar */}
