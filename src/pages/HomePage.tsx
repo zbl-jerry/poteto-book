@@ -9,6 +9,7 @@ import {
   Layers,
   Search,
   BookOpen,
+  Gamepad2,
   Cpu,
   Code2,
   Rocket,
@@ -25,6 +26,7 @@ import {
   useLibraryIndex,
   useReadProgress,
 } from '../lib/library'
+import { xqcTitle, xqcChapters, xqcDescription, xqcPath } from '../lib/xqc'
 import type { HomeData } from '../types'
 
 const data = homeData as HomeData
@@ -35,10 +37,9 @@ const LEARNING_TRACKS = [
   {
     tag: 'Track 01 · 日常提效',
     title: 'AI 编程上手与提示词实战',
-    desc: '从 xQc 的游戏试玩学写提示词，再用诊所和实战案例练习排查 AI 编程问题。',
+    desc: '先用提示词诊所排查常见问题，再学习 Agent 基础知识与生产提示词。',
     icon: Sparkles,
     links: [
-      { label: 'xQc 的咆哮式编程课', to: '/library/xqc' },
       { label: '提示词诊所 (8 处方)', to: '/clinic' },
       { label: 'Agent 基础知识', to: '/library/agent-basics' },
       { label: `提示词全集 (${promptsData.length} 条)`, to: '/prompts' },
@@ -139,6 +140,14 @@ export function HomePage({
 }) {
   const { data: libIndex } = useLibraryIndex()
   const { recent, readSet } = useReadProgress()
+  const recentItems = recent.map((item) => {
+    if (item.seriesSlug !== 'xqc') {
+      return { ...item, route: `/library/${item.seriesSlug}/${item.chapterSlug}` }
+    }
+    const route = xqcPath(item.chapterSlug)
+    const chapter = xqcChapters.find((ch) => xqcPath(ch.slug) === route)
+    return { ...item, route, seriesName: xqcTitle, chapterTitle: chapter?.title || '全书目录' }
+  }).filter((item, i, list) => list.findIndex((entry) => entry.route === item.route) === i)
   const [activeCatTab, setActiveCatTab] = useState<string>('all')
   const [activeLayer, setActiveLayer] = useState(0)
   const [activeLadder, setActiveLadder] = useState(0)
@@ -164,25 +173,43 @@ export function HomePage({
     <div className="max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-12 space-y-14">
       {/* Hero Banner */}
       <section className="space-y-6 pb-10 border-b border-[var(--border)]">
-        <div className="inline-flex items-center gap-2 text-xs font-mono-code text-[var(--accent)] tracking-wide">
-          <span>AI AGENT ENGINEERING KNOWLEDGE BASE</span>
-          <span className="text-[var(--border-strong)]">·</span>
-          <span>POTETO-BOOK × ENGINEERING LIBRARY</span>
+        <div>
+          <div className="text-xs font-mono-code text-[var(--accent)] tracking-wide mb-2">POTETO-BOOK</div>
+          <h1 className="font-serif-book text-3xl sm:text-5xl font-bold tracking-tight text-[var(--ink)] leading-tight">
+            AI 编程书架
+          </h1>
         </div>
 
-        <h1 className="font-serif-book text-3xl sm:text-5xl font-bold tracking-tight text-[var(--ink)] leading-[1.18]">
-          AI Agent 工程知识库与实践全书
-        </h1>
-
-        <p className="prose-book max-w-3xl text-[var(--muted)]">
-          面向研发工程师的一站式 AI Agent 实战指南：融合{' '}
-          <strong className="text-[var(--ink)] font-semibold">Lauren Tan (@poteto)</strong>{' '}
-          一线工程手记（{promptsData.length} 条生产提示词、{articlesData.length} 篇长文、pstack 体系），以及{' '}
-          <strong className="text-[var(--ink)] font-semibold">
-            {libIndex ? `${libIndex.totalSeries} 个系列 · ${libIndex.totalChapters} 篇` : '多篇'}
-          </strong>{' '}
-          教程与专栏，涵盖 xQc 的游戏开发实践、五大 Agent Harness 源码拆解与 Rust/TS 深度教程。
-        </p>
+        <div className="grid sm:grid-cols-2 gap-4">
+          {[
+            {
+              title: '土豆书 · Lauren Tan',
+              description: `从 ${articlesData.length} 篇长文、${promptsData.length} 条提示词和现场访谈，读懂土豆姐如何用 Agent 做工程。`,
+              icon: BookOpen,
+              action: () => document.getElementById('poteto-book')?.scrollIntoView({ behavior: 'smooth' }),
+            },
+            {
+              title: xqcTitle,
+              description: xqcDescription,
+              icon: Gamepad2,
+              action: () => onNavigate(xqcPath()),
+            },
+          ].map(({ title, description, icon: Icon, action }) => (
+            <button
+              key={title}
+              type="button"
+              onClick={action}
+              className="group text-left rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 shadow-[var(--shadow-sm)] hover:border-[var(--accent)]/60 transition-colors cursor-pointer"
+            >
+              <div className="flex items-center gap-2 text-[var(--accent)]">
+                <Icon className="w-5 h-5 shrink-0" />
+                <span className="font-serif-book text-xl font-bold text-[var(--ink)] group-hover:text-[var(--accent)]">{title}</span>
+                <ArrowRight className="ml-auto w-4 h-4 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+              </div>
+              <p className="mt-2 text-sm text-[var(--muted)] leading-relaxed">{description}</p>
+            </button>
+          ))}
+        </div>
 
         {/* Hero Action & Search Bar */}
         <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -194,7 +221,7 @@ export function HomePage({
             >
               <span className="flex items-center gap-2.5 truncate">
                 <Search className="w-4 h-4 text-[var(--accent)] shrink-0" />
-                <span className="truncate">搜 Claude Code、Codex、提示词、Rust…</span>
+                <span className="truncate">搜土豆书、xQc、源码与教程…</span>
               </span>
               <kbd className="font-mono-code text-[11px] px-1.5 py-0.5 rounded bg-[var(--surface-2)] border border-[var(--border)] text-[var(--subtle)] shrink-0">
                 ⌘K
@@ -220,7 +247,7 @@ export function HomePage({
         </div>
 
         {/* Continue Reading Bar (if user has history) */}
-        {recent.length > 0 && (
+        {recentItems.length > 0 && (
           <div className="pt-2">
             <div className="rounded-xl bg-[var(--surface)] border border-[var(--border)] p-3.5 sm:p-4">
               <div className="flex items-center gap-1.5 text-[11px] font-mono-code uppercase tracking-wider text-[var(--accent)] mb-2.5">
@@ -228,11 +255,11 @@ export function HomePage({
                 <span>继续阅读</span>
               </div>
               <div className="grid sm:grid-cols-3 gap-2.5">
-                {recent.slice(0, 3).map((item) => (
+                {recentItems.slice(0, 3).map((item) => (
                   <button
                     key={`${item.seriesSlug}/${item.chapterSlug}`}
                     type="button"
-                    onClick={() => onNavigate(`/library/${item.seriesSlug}/${item.chapterSlug}`)}
+                    onClick={() => onNavigate(item.route)}
                     className="text-left p-2.5 rounded-lg bg-[var(--surface-2)]/65 hover:bg-[var(--accent-soft)] transition-colors cursor-pointer group"
                   >
                     <div className="text-[11px] font-mono-code text-[var(--subtle)] truncate">
@@ -404,7 +431,7 @@ export function HomePage({
       )}
 
       {/* Poteto Book (@poteto) Core Chapters */}
-      <section className="space-y-5 pt-4 border-t border-[var(--border)]">
+      <section id="poteto-book" className="scroll-mt-16 space-y-5 pt-4 border-t border-[var(--border)]">
         <div className="flex items-end justify-between gap-4">
           <div>
             <div className="text-xs font-mono-code uppercase tracking-wider text-[var(--accent)] mb-1">

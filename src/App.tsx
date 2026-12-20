@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { useHashRoute } from './lib/router'
 import { BookLayout, type FontScale, type ThemeMode } from './components/BookLayout'
 import { SearchModal } from './components/SearchModal'
+import { XqcPage } from './pages/XqcPage'
+import { xqcPath, xqcTitle } from './lib/xqc'
 import { HomePage } from './pages/HomePage'
 import { ClinicPage } from './pages/ClinicPage'
 import { ArticlesListPage, ArticleDetailPage } from './pages/ArticlesPage'
@@ -27,7 +29,20 @@ function loadStorage<T extends string>(key: string, fallback: T): T {
 }
 
 export function App() {
-  const { path, go } = useHashRoute()
+  const { path: hashPath, go } = useHashRoute()
+  const legacyXqc = /^\/library\/xqc(?:\/([^/]*))?\/?$/.exec(hashPath)
+  const path = legacyXqc ? xqcPath(legacyXqc[1]) : hashPath
+
+  useEffect(() => {
+    if (path !== hashPath) window.location.replace('#' + path)
+  }, [path, hashPath])
+
+  useEffect(() => {
+    document.title = path === '/xqc' || path.startsWith('/xqc/')
+      ? `${xqcTitle} · poteto-book`
+      : 'poteto-book · AI 编程书架'
+  }, [path])
+
   const [searchOpen, setSearchOpen] = useState(false)
   const [theme, setTheme] = useState<ThemeMode>(() => loadStorage('poteto-book-theme', 'paper'))
   const [fontScale, setFontScale] = useState<FontScale>(() =>
@@ -61,6 +76,9 @@ export function App() {
   const renderPage = () => {
     if (path === '/' || path === '') {
       return <HomePage onNavigate={go} onOpenSearch={() => setSearchOpen(true)} />
+    }
+    if (path === '/xqc' || path.startsWith('/xqc/')) {
+      return <XqcPage chapterSlug={path.split('/')[2] || undefined} onNavigate={go} />
     }
     if (path === '/library') {
       return <LibraryIndexPage onNavigate={go} />

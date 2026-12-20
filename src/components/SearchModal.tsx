@@ -21,6 +21,7 @@ import homeData from '../data/home.json'
 import glossaryData from '../data/glossary.json'
 import groveData from '../data/grove.json'
 import { getCategoryDisplayName, useLibraryIndex } from '../lib/library'
+import { xqcChapters, xqcTitle, xqcDescription, xqcPath } from '../lib/xqc'
 import type {
   ArticleItem,
   GlossaryItem,
@@ -31,11 +32,11 @@ import type {
   PstackData,
 } from '../types'
 
-type SearchScope = 'all' | 'library' | 'prompts' | 'poteto'
+type SearchScope = 'all' | 'library' | 'prompts' | 'poteto' | 'xqc'
 
 interface SearchItem {
   id: string
-  scope: 'library' | 'prompts' | 'poteto'
+  scope: Exclude<SearchScope, 'all'>
   type:
     | 'series'
     | 'chapter'
@@ -63,7 +64,28 @@ const glossary = glossaryData as GlossaryItem[]
 const grove = groveData as GroveData
 
 function buildStaticIndex(): SearchItem[] {
-  const items: SearchItem[] = []
+  const items: SearchItem[] = [{
+    id: 'xqc',
+    scope: 'xqc',
+    type: 'chapter',
+    typeLabel: 'xQc 书 · 目录',
+    title: xqcTitle,
+    subtitle: xqcDescription,
+    route: xqcPath(),
+    searchText: `xqc vibecoding vibe coding ${xqcTitle} ${xqcDescription}`.toLowerCase(),
+  }]
+  for (const chapter of xqcChapters) {
+    items.push({
+      id: `xqc-${chapter.slug}`,
+      scope: 'xqc',
+      type: 'chapter',
+      typeLabel: `xQc 书 · ${chapter.part}`,
+      title: chapter.title,
+      subtitle: chapter.summary,
+      route: xqcPath(chapter.slug),
+      searchText: `xqc vibecoding vibe coding ${chapter.part} ${chapter.title} ${chapter.summary} ${chapter.searchText}`.toLowerCase(),
+    })
+  }
 
   for (const a of articles) {
     items.push({
@@ -249,6 +271,7 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
   const results = useMemo(() => {
     const pool = scope === 'all' ? allItems : allItems.filter((i) => i.scope === scope)
     const q = query.trim().toLowerCase()
+    if (scope === 'xqc' && !q) return pool
     if (!q) return pool.slice(0, 12)
     const tokens = q.split(/\s+/).filter(Boolean)
     return pool
@@ -308,7 +331,7 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="搜索全站：Claude Code / Codex / Rust / TypeScript / 提示词 / pstack / 大厂博客…"
+            placeholder="搜全站 · xQc、土豆书、Claude Code、Rust…"
             className="flex-1 bg-transparent text-sm text-[var(--ink)] placeholder:text-[var(--subtle)] outline-none"
           />
           <button
@@ -322,13 +345,14 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
         </div>
 
         {/* Scope Filter Pills */}
-        <div className="px-4 py-2 border-b border-[var(--border)]/70 bg-[var(--surface-2)]/40 flex items-center gap-1.5 text-xs">
+        <div className="px-4 py-2 border-b border-[var(--border)]/70 bg-[var(--surface-2)]/40 flex flex-wrap items-center gap-1.5 text-xs">
           {(
             [
               ['all', '全部'],
               ['library', '教程与源码'],
               ['prompts', '提示词与诊所'],
-              ['poteto', '土豆书专题'],
+              ['poteto', '土豆书'],
+              ['xqc', 'xQc 书'],
             ] as const
           ).map(([key, label]) => (
             <button

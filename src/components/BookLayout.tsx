@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import {
   BookOpen,
+  Gamepad2,
   Compass,
   Stethoscope,
   FileText,
@@ -30,6 +31,7 @@ import interviewsData from '../data/interviews.json'
 import glossaryData from '../data/glossary.json'
 import homeData from '../data/home.json'
 import { getCategoryDisplayName, useLibraryIndex } from '../lib/library'
+import { xqcChapters, xqcPath } from '../lib/xqc'
 
 export type ThemeMode = 'paper' | 'sepia' | 'dark'
 export type FontScale = 'sm' | 'md' | 'lg'
@@ -75,7 +77,11 @@ export function BookLayout({
   children,
 }: BookLayoutProps) {
   const { data: libIndex } = useLibraryIndex()
-  const isXqcBook = path === '/library/xqc' || path.startsWith('/library/xqc/')
+  const isXqcBook = path === '/xqc' || path.startsWith('/xqc/')
+  const [xqcOpen, setXqcOpen] = useState(isXqcBook)
+  useEffect(() => {
+    if (isXqcBook) setXqcOpen(true)
+  }, [isXqcBook])
   const [sidebarOpen, setSidebarOpen] = useState(true)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [progress, setProgress] = useState(0)
@@ -149,7 +155,7 @@ export function BookLayout({
               poteto-book
             </div>
             <div className="text-[11px] font-mono-code text-[var(--subtle)] truncate">
-              AI Agent 研发工程知识库
+              AI 编程书架
             </div>
           </div>
         </button>
@@ -165,7 +171,7 @@ export function BookLayout({
         >
           <span className="flex items-center gap-2 truncate">
             <Search className="w-3.5 h-3.5 text-[var(--subtle)] shrink-0" />
-            <span className="truncate">搜索教程、源码与提示词…</span>
+            <span className="truncate">搜索书架与教程…</span>
           </span>
           <kbd className="font-mono-code text-[10px] px-1.5 py-0.5 rounded bg-[var(--surface)] border border-[var(--border)] text-[var(--subtle)] shrink-0">
             ⌘K
@@ -215,6 +221,50 @@ export function BookLayout({
             </button>
           </li>
         </ul>
+
+        <div className="pt-2 border-t border-[var(--border)]/70">
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => handleNav(xqcPath())}
+              className={`flex flex-1 items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] font-medium cursor-pointer ${
+                isXqcBook ? 'bg-[var(--accent-soft)] text-[var(--accent)]' : 'text-[var(--ink-2)] hover:bg-[var(--surface-2)]'
+              }`}
+            >
+              <Gamepad2 className="w-4 h-4 shrink-0" />
+              xQc 书 · Vibe Coding
+            </button>
+            <button
+              type="button"
+              aria-label="xQc 书章节"
+              aria-expanded={xqcOpen}
+              onClick={() => setXqcOpen((v) => !v)}
+              className="p-2 rounded-lg text-[var(--muted)] hover:bg-[var(--surface-2)] cursor-pointer"
+            >
+              {xqcOpen ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+            </button>
+          </div>
+          {xqcOpen && (
+            <ul className="mt-1 ml-3 pl-2 border-l border-[var(--border)] space-y-0.5">
+              {xqcChapters.map((chapter, i) => (
+                <li key={chapter.slug}>
+                  <button
+                    type="button"
+                    onClick={() => handleNav(xqcPath(chapter.slug))}
+                    className={`flex items-baseline gap-2 w-full text-left px-2 py-1.5 rounded-lg text-xs cursor-pointer ${
+                      path === xqcPath(chapter.slug)
+                        ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-semibold'
+                        : 'text-[var(--ink-2)] hover:bg-[var(--surface-2)]'
+                    }`}
+                  >
+                    <span className="text-[10px] font-mono-code text-[var(--subtle)]">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="line-clamp-2">{chapter.title}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
 
         {/* Section 1: Engineering Tutorials & Deep-Dives */}
         <div className="pt-2 border-t border-[var(--border)]/70">
@@ -496,6 +546,17 @@ export function BookLayout({
                 }`}
               >
                 pstack
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNav(xqcPath())}
+                className={`hidden md:block px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                  isXqcBook
+                    ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-medium'
+                    : 'text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-2)]'
+                }`}
+              >
+                xQc 书
               </button>
             </div>
           </div>
