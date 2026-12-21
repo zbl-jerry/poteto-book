@@ -30,8 +30,8 @@ function loadStorage<T extends string>(key: string, fallback: T): T {
 
 export function App() {
   const { path: hashPath, go } = useHashRoute()
-  const legacyXqc = /^\/library\/xqc(?:\/([^/]*))?\/?$/.exec(hashPath)
-  const path = legacyXqc ? xqcPath(legacyXqc[1]) : hashPath
+  const xqcRoute = /^\/(?:library\/)?xqc(?:\/([^/]*))?\/?$/.exec(hashPath)
+  const path = xqcRoute ? xqcPath(xqcRoute[1]) : hashPath
 
   useEffect(() => {
     if (path !== hashPath) window.location.replace('#' + path)

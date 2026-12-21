@@ -79,7 +79,7 @@ function buildStaticIndex(): SearchItem[] {
       id: `xqc-${chapter.slug}`,
       scope: 'xqc',
       type: 'chapter',
-      typeLabel: `xQc 书 · ${chapter.part}`,
+      typeLabel: `xQc 书 · ${chapter.number} · ${chapter.phrase}`,
       title: chapter.title,
       subtitle: chapter.summary,
       route: xqcPath(chapter.slug),
