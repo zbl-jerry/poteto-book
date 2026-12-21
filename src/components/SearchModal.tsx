@@ -21,7 +21,7 @@ import homeData from '../data/home.json'
 import glossaryData from '../data/glossary.json'
 import groveData from '../data/grove.json'
 import { getCategoryDisplayName, useLibraryIndex } from '../lib/library'
-import { xqcChapters, xqcTitle, xqcDescription, xqcPath } from '../lib/xqc'
+import { xqcAdvanced, xqcChapters, xqcTitle, xqcDescription, xqcPath } from '../lib/xqc'
 import type {
   ArticleItem,
   GlossaryItem,
@@ -74,16 +74,18 @@ function buildStaticIndex(): SearchItem[] {
     route: xqcPath(),
     searchText: `xqc vibecoding vibe coding ${xqcTitle} ${xqcDescription}`.toLowerCase(),
   }]
-  for (const chapter of xqcChapters) {
+  for (const chapter of [...xqcChapters, ...xqcAdvanced]) {
+    const label = 'phrase' in chapter ? chapter.phrase : '进阶篇'
+    const keywords = 'part' in chapter ? chapter.part : chapter.shortTitle
     items.push({
       id: `xqc-${chapter.slug}`,
       scope: 'xqc',
       type: 'chapter',
-      typeLabel: `xQc 书 · ${chapter.number} · ${chapter.phrase}`,
+      typeLabel: `xQc 书 · ${chapter.number} · ${label}`,
       title: chapter.title,
       subtitle: chapter.summary,
       route: xqcPath(chapter.slug),
-      searchText: `xqc vibecoding vibe coding ${chapter.part} ${chapter.title} ${chapter.summary} ${chapter.searchText}`.toLowerCase(),
+      searchText: `xqc vibecoding vibe coding ${chapter.number} ${label} ${keywords} ${chapter.title} ${chapter.summary} ${chapter.searchText}`.toLowerCase(),
     })
   }
 
@@ -274,9 +276,8 @@ export function SearchModal({ open, onClose, onNavigate }: SearchModalProps) {
     if (scope === 'xqc' && !q) return pool
     if (!q) return pool.slice(0, 12)
     const tokens = q.split(/\s+/).filter(Boolean)
-    return pool
-      .filter((item) => tokens.every((t) => item.searchText.includes(t)))
-      .slice(0, 24)
+    const matches = pool.filter((item) => tokens.every((t) => item.searchText.includes(t)))
+    return scope === 'xqc' ? matches : matches.slice(0, 24)
   }, [allItems, query, scope])
 
   useEffect(() => {

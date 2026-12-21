@@ -31,7 +31,7 @@ import interviewsData from '../data/interviews.json'
 import glossaryData from '../data/glossary.json'
 import homeData from '../data/home.json'
 import { getCategoryDisplayName, useLibraryIndex } from '../lib/library'
-import { xqcChapters, xqcPath } from '../lib/xqc'
+import { xqcAdvanced, xqcChapters, xqcPath } from '../lib/xqc'
 
 export type ThemeMode = 'paper' | 'sepia' | 'dark'
 export type FontScale = 'sm' | 'md' | 'lg'
@@ -244,26 +244,33 @@ export function BookLayout({
               {xqcOpen ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
             </button>
           </div>
-          {xqcOpen && (
-            <ul className="mt-1 ml-3 pl-2 border-l border-[var(--border)] space-y-0.5">
-              {xqcChapters.map((chapter, i) => (
-                <li key={chapter.slug}>
-                  <button
-                    type="button"
-                    onClick={() => handleNav(xqcPath(chapter.slug))}
-                    className={`flex items-baseline gap-2 w-full text-left px-2 py-1.5 rounded-lg text-xs cursor-pointer ${
-                      path === xqcPath(chapter.slug)
-                        ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-semibold'
-                        : 'text-[var(--ink-2)] hover:bg-[var(--surface-2)]'
-                    }`}
-                  >
-                    <span className="text-[10px] font-mono-code text-[var(--subtle)]">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="line-clamp-2">{chapter.title}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
+          {xqcOpen && [
+            { label: '第一部 · 12 句提示词图鉴', chapters: xqcChapters },
+            { label: '第二部 · 进阶篇', chapters: xqcAdvanced },
+          ].map(({ label, chapters }) => (
+            <div key={label} className="mt-2 ml-3 pl-2 border-l border-[var(--border)]">
+              <div className="px-2 py-1 text-[11px] text-[var(--muted)]">{label}</div>
+              <ul aria-label={label} className="space-y-0.5">
+                {chapters.map(chapter => (
+                  <li key={chapter.slug}>
+                    <button
+                      type="button"
+                      aria-current={path === xqcPath(chapter.slug) ? 'page' : undefined}
+                      onClick={() => handleNav(xqcPath(chapter.slug))}
+                      className={`flex items-baseline gap-2 w-full text-left px-2 py-1.5 rounded-lg text-xs cursor-pointer ${
+                        path === xqcPath(chapter.slug)
+                          ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-semibold'
+                          : 'text-[var(--ink-2)] hover:bg-[var(--surface-2)]'
+                      }`}
+                    >
+                      <span className="shrink-0 text-[10px] font-mono-code text-[var(--subtle)]">{chapter.number}</span>
+                      <span className="line-clamp-2">{'shortTitle' in chapter ? chapter.shortTitle : chapter.title}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
         {/* Section 1: Engineering Tutorials & Deep-Dives */}

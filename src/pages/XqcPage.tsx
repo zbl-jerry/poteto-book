@@ -1,13 +1,13 @@
 import { useEffect } from 'react'
 import { ArrowLeft, ArrowRight, Check, List } from 'lucide-react'
-import { CopyButton } from '../components/CopyButton'
+import { AdvancedReader, PromptBox } from './XqcAdvanced'
 import { useReadProgress } from '../lib/library'
-import { xqcChapters, xqcMethods, xqcPath, xqcProfile, xqcTimeline, xqcTitle } from '../lib/xqc'
+import { xqcAdvanced, xqcChapters, xqcMethods, xqcPath, xqcProfile, xqcTimeline, xqcTitle } from '../lib/xqc'
 
 type Chapter = (typeof xqcChapters)[number]
 type Navigate = (slug?: string) => void
 
-const pages = [
+const guide = [
   { slug: '', title: '封面', label: 'PROMPT FIELD NOTES · 2026.12' },
   { slug: 'profile', title: '人物档案', label: 'PROFILE · 人物档案' },
   { slug: 'timeline', title: '时间线', label: 'THE WEEK · 时间线' },
@@ -15,8 +15,19 @@ const pages = [
   { slug: 'summary', title: '总结', label: 'SUMMARY · 收藏这一张' },
 ]
 
+const pages = [
+  ...guide,
+  ...xqcAdvanced.map(ch => ({
+    slug: ch.slug,
+    title: ch.number === '导读' ? '进阶篇 · 导读' : ch.shortTitle,
+    label: 'xQc · VIBE CODING',
+  })),
+]
+
 function Cover({ go, isRead }: { go: Navigate; isRead: (series: string, chapter: string) => boolean }) {
   const unread = xqcChapters.filter(ch => !isRead('xqc', ch.slug))
+  const advancedUnread = xqcAdvanced.filter(ch => !isRead('xqc', ch.slug))
+  const resumeAdvanced = advancedUnread.length > 0 && advancedUnread.length < xqcAdvanced.length
   const resume = unread.length > 0 && unread.length < xqcChapters.length
   return (
     <>
@@ -42,11 +53,18 @@ function Cover({ go, isRead }: { go: Navigate; isRead: (series: string, chapter:
           className="flex items-center gap-2 bg-[var(--ink)] text-[var(--bg)] rounded-md px-4 py-2 cursor-pointer hover:bg-[var(--accent)]">
           {resume ? '继续阅读' : '从第一句开始'} <ArrowRight className="w-4 h-4" />
         </button>
-        {[pages[1], pages[2], pages[pages.length - 1]].map(page => (
+        <button onClick={() => go(resumeAdvanced ? advancedUnread[0].slug : xqcAdvanced[0].slug)}
+          className="flex items-center gap-2 font-semibold text-[var(--accent)] cursor-pointer hover:underline">
+          {resumeAdvanced ? '继续读进阶篇' : '读进阶篇'} <ArrowRight className="w-4 h-4" />
+        </button>
+        {[guide[1], guide[2], guide[guide.length - 1]].map(page => (
           <button key={page.slug} onClick={() => go(page.slug)} className="hover:text-[var(--accent)] cursor-pointer">{page.title}</button>
         ))}
-        <span className="text-xs text-[var(--muted)]">已读 {xqcChapters.length - unread.length} / 12</span>
       </nav>
+      <div className="flex items-center justify-between mb-3">
+        <h2 className="font-bold">第一部 · 12 句提示词图鉴</h2>
+        <span className="text-xs text-[var(--muted)]">已读 {xqcChapters.length - unread.length} / 12</span>
+      </div>
       <div className="grid sm:grid-cols-2 sm:gap-x-8">
         {xqcChapters.map(ch => (
           <button key={ch.slug} onClick={() => go(ch.slug)}
@@ -60,6 +78,23 @@ function Cover({ go, isRead }: { go: Navigate; isRead: (series: string, chapter:
           </button>
         ))}
       </div>
+      <div className="flex items-center justify-between mt-8 mb-3">
+        <h2 className="font-bold">第二部 · 进阶篇</h2>
+        <span className="text-xs text-[var(--muted)]">已读 {xqcAdvanced.length - advancedUnread.length} / {xqcAdvanced.length} 页</span>
+      </div>
+      <nav aria-label="进阶篇目录">
+        {xqcAdvanced.map(ch => (
+          <button key={ch.slug} onClick={() => go(ch.slug)}
+            className="flex w-full items-baseline gap-3 text-left py-3 border-t border-[var(--border)] group cursor-pointer">
+            <span className="w-8 font-mono-code text-xs text-[var(--accent)]">{ch.number}</span>
+            <span className="flex-1">
+              <span className="block font-semibold leading-snug group-hover:text-[var(--accent)]">{ch.title}</span>
+              <span className="text-sm text-[var(--muted)]">{ch.summary}</span>
+            </span>
+            {isRead('xqc', ch.slug) && <Check className="w-4 h-4 text-[var(--accent)]" aria-label="已读" />}
+          </button>
+        ))}
+      </nav>
     </>
   )
 }
@@ -172,13 +207,7 @@ function Card({ chapter }: { chapter: Chapter }) {
           <p>{text}</p>
         </section>
       ))}
-      <section className="bg-[#141311] rounded-sm border border-[var(--border)] text-[#f8f4ed] px-4 py-4 sm:px-6 sm:py-5 mt-6">
-        <div className="flex justify-between items-center gap-2 mb-3">
-          <h2 className="text-sm font-medium"><span className="text-[#ff8654] mr-2">▪</span>抄作业</h2>
-          <CopyButton key={chapter.slug} text={chapter.prompt} />
-        </div>
-        <p><span aria-hidden="true" className="text-[#ff8654] font-mono-code mr-2">&gt;</span>{chapter.prompt}</p>
-      </section>
+      <PromptBox label="抄作业" text={chapter.prompt} />
     </>
   )
 }
@@ -190,7 +219,10 @@ export function XqcPage({ chapterSlug, onNavigate }: {
   const { recordRecent, isRead, markRead } = useReadProgress()
   const position = Math.max(0, pages.findIndex(page => page.slug === chapterSlug))
   const page = pages[position]
-  const chapter = xqcChapters.find(ch => ch.slug === page.slug)
+  const card = xqcChapters.find(ch => ch.slug === page.slug)
+  const advanced = xqcAdvanced.find(ch => ch.slug === page.slug)
+  const chapter = card ?? advanced
+  const pageNumber = advanced ? position - guide.length + 1 : position + 1
   const go: Navigate = slug => onNavigate(xqcPath(slug))
 
   useEffect(() => {
@@ -205,20 +237,21 @@ export function XqcPage({ chapterSlug, onNavigate }: {
     <article className="prose-book max-w-4xl mx-auto px-5 sm:px-10 py-7 sm:py-10">
       <div className="flex justify-between items-center gap-2 text-xs text-[var(--muted)] border-b border-[var(--border-strong)] pb-3">
         <button onClick={() => go()} className="flex items-center gap-2 hover:text-[var(--accent)] cursor-pointer">
-          {position ? <List className="w-4 h-4" /> : <span className="text-[var(--accent)]">●</span>}xQc 提示词图鉴 <span className="hidden sm:inline">详细版</span>
+          {position ? <List className="w-4 h-4" /> : <span className="text-[var(--accent)]">●</span>}{position ? 'xQc 书 · 目录' : 'xQc 提示词图鉴'}
         </button>
         <span className="font-mono-code text-right">{page.label}</span>
       </div>
       {!position && <Cover go={go} isRead={isRead} />}
       {page.slug === 'profile' && <Profile />}
       {page.slug === 'timeline' && <Timeline />}
-      {chapter && <Card chapter={chapter} />}
+      {card && <Card chapter={card} />}
+      {advanced && <AdvancedReader page={advanced} />}
       {page.slug === 'summary' && <Summary go={go} />}
       <footer className="mt-6 text-xs text-[var(--muted)] border-t border-[var(--border-strong)] pt-4 flex justify-between items-center gap-3">
-        <span>原图作者 · AI 产品普洱</span>
+        <span>{advanced ? 'xQc 书 · 进阶篇' : '原图作者 · AI 产品普洱'}</span>
         {chapter && <button aria-pressed={read} onClick={() => markRead('xqc', chapter.slug, !read)}
           className="hover:text-[var(--accent)] cursor-pointer">{read ? '✓ 已读 · 取消标记' : '标记为已读'}</button>}
-        <span className="font-mono-code shrink-0">{String(position + 1).padStart(2, '0')} / {pages.length}</span>
+        <span className="font-mono-code shrink-0">{String(pageNumber).padStart(2, '0')} / {advanced ? xqcAdvanced.length : guide.length}</span>
       </footer>
       <nav aria-label="翻页" className="flex items-start justify-between gap-4 mt-6 text-sm">
         {prev && <button onClick={() => go(prev.slug)} className="flex text-left items-center gap-2 hover:text-[var(--accent)] cursor-pointer">

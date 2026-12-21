@@ -26,7 +26,7 @@ import {
   useLibraryIndex,
   useReadProgress,
 } from '../lib/library'
-import { xqcTitle, xqcChapters, xqcDescription, xqcPath } from '../lib/xqc'
+import { xqcTitle, xqcAdvanced, xqcChapters, xqcDescription, xqcPath } from '../lib/xqc'
 import type { HomeData } from '../types'
 
 const data = homeData as HomeData
@@ -145,7 +145,7 @@ export function HomePage({
       return { ...item, route: `/library/${item.seriesSlug}/${item.chapterSlug}` }
     }
     const route = xqcPath(item.chapterSlug)
-    const chapter = xqcChapters.find((ch) => xqcPath(ch.slug) === route)
+    const chapter = xqcAdvanced.find(ch => ch.slug === item.chapterSlug) ?? xqcChapters.find(ch => xqcPath(ch.slug) === route)
     return { ...item, route, seriesName: xqcTitle, chapterTitle: chapter?.title || '全书目录' }
   }).filter((item, i, list) => list.findIndex((entry) => entry.route === item.route) === i)
   const [activeCatTab, setActiveCatTab] = useState<string>('all')
