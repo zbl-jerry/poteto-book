@@ -1,7 +1,8 @@
 import book from '../data/xqc.json'
 
 export const xqcTitle = 'xQc 书 · Vibe Coding'
-export const xqcDescription = '拆解 xQc 做游戏时的 12 句口头禅。看现场、懂用法，再把中文提示词带回自己的项目。'
+export const xqcDescription = 'xQc 直播用 AI 做游戏，最常吼的 12 句话。每句都配一条能直接抄的中文提示词。'
+export const xqcProfile = book.profile
 export const xqcTimeline = book.timeline
 export const xqcChapters = book.chapters.map((chapter, index) => ({
   ...chapter,
@@ -25,5 +26,6 @@ const oldChapters = new Map(Object.entries({
 export function xqcPath(slug?: string) {
   if (!slug) return '/xqc'
   const target = oldChapters.get(slug) ?? slug
+  if (['profile', 'timeline', 'summary'].includes(target)) return `/xqc/${target}`
   return xqcChapters.some(ch => ch.slug === target) ? `/xqc/${target}` : '/xqc'
 }
